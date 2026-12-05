@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0b241e
-    "><link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0b241e">
+  <link rel="manifest" href="manifest.json">
   <title>نور القرآن | الشيخ سيد سعيد</title>
   <style>
     :root {
@@ -217,7 +217,7 @@
 
     <section class="section active" id="quran">
       <div class="hero">
-        <h2>وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</h2>
+        <h2>وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</h2>
         <p>اختر أي سورة لتشغيلها مباشرة من المشغل السفلي. السور المربوطة بملفات صوتية مرفوعة تظهر مميزة وتعمل فوراً.</p>
       </div>
       <input id="search" class="search" placeholder="ابحث عن سورة..." autocomplete="off">
@@ -530,6 +530,14 @@
         } catch {}
       });
     });
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
