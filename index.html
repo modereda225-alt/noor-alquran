@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -12,117 +13,552 @@
 body{margin:0;background:radial-gradient(circle at top,#173c2d 0%,var(--bg) 55%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh;padding-bottom:115px}
 header{padding:22px 16px 14px;text-align:center;border-bottom:1px solid var(--line)}
 .mark,.splash-symbol{width:58px;height:58px;margin:0 auto 10px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:26px}
-h1{margin:0;font-size:24px;color:var(--gold)}header p{margin:6px 0 0;color:var(--muted);font-size:13px}
+h1{margin:0;font-size:24px;color:var(--gold)}
+header p{margin:6px 0 0;color:var(--muted);font-size:13px}
 main{max-width:720px;margin:auto;padding:14px}
 .clock,.next-box{background:linear-gradient(120deg,#173d2e,#10281f);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.clock{display:flex;justify-content:space-between;align-items:center}.clock strong{display:block;font-size:20px;color:var(--gold)}small,.status{color:var(--muted)}
+.clock{display:flex;justify-content:space-between;align-items:center}
+.clock strong{display:block;font-size:20px;color:var(--gold)}
+small,.status{color:var(--muted)}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
 .tab,.btn{border:1px solid var(--gold);background:var(--gold);color:#13241d;border-radius:11px;padding:10px 8px;font-weight:700;cursor:pointer}
-.tab{background:var(--panel);color:var(--muted);border-color:var(--line);font-size:13px}.tab.active{background:var(--gold);color:#14251e}
-section{display:none}section.active{display:block}
+.tab{background:var(--panel);color:var(--muted);border-color:var(--line);font-size:13px}
+.tab.active{background:var(--gold);color:#14251e}
+section{display:none}
+section.active{display:block}
 .hero,.card{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:14px;margin-bottom:12px}
 .hero{background:linear-gradient(135deg,#1b4634,#10281f 55%,#1c3421);border-color:#5b5837}
-h2,h3{color:var(--gold);margin:0 0 8px}.hero p,.card p{line-height:1.8}
+h2,h3{color:var(--gold);margin:0 0 8px}
+.hero p,.card p{line-height:1.8}
 .search,.field input,.field select{width:100%;padding:12px;border:1px solid var(--line);background:#0c2119;color:white;border-radius:11px;font-size:14px;margin-bottom:10px}
 .surah-list{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
 .surah{display:flex;align-items:center;gap:10px;text-align:right;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px;color:var(--text);cursor:pointer}
-.surah.has-audio{border-color:#8c7742;background:#143327}.num{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);flex-shrink:0}
-.surah b,.surah small{display:block}.surah small{font-size:11px;color:var(--muted)}
+.surah.has-audio{border-color:#8c7742;background:#143327}
+.num{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);flex-shrink:0}
+.surah b,.surah small{display:block}
+.surah small{font-size:11px;color:var(--muted)}
 .btn.secondary{background:var(--panel2);color:var(--text);border-color:var(--line)}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
-.prayer-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}.prayer-row strong{color:var(--gold)}
+.prayer-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
+.prayer-row strong{color:var(--gold)}
 .remaining{font-size:28px;font-weight:800;color:var(--gold);margin:12px 0;text-align:center}
 .player{position:fixed;bottom:0;left:0;right:0;background:rgba(11,27,22,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:20}
-.player-inner{max-width:720px;margin:auto}.now{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}.now b{color:var(--gold)}audio{width:100%;height:38px}
+.player-inner{max-width:720px;margin:auto}
+.now{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+.now b{color:var(--gold)}
+audio{width:100%;height:38px}
 .splash{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;background:radial-gradient(circle at 50% 25%,#1c5039,#0b241b 48%,#06130f);transition:opacity .45s,visibility .45s}
-.splash.hide{opacity:0;visibility:hidden;pointer-events:none}.splash-box{width:min(100%,430px);border:1px solid #d8b66a88;border-radius:26px;padding:32px 22px;background:#0c231abf}
-.splash-symbol{width:92px;height:92px;font-size:46px}.splash h1{font-size:32px}.splash p{line-height:1.9;color:#e4d8be}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash-box{width:min(100%,430px);border:1px solid #d8b66a88;border-radius:26px;padding:32px 22px;background:#0c231abf}
+.splash-symbol{width:92px;height:92px;font-size:46px}
+.splash h1{font-size:32px}
+.splash p{line-height:1.9;color:#e4d8be}
 @media(max-width:390px){.surah-list{grid-template-columns:1fr}.tab{font-size:12px;padding:9px 3px}}
 </style>
 </head>
 <body>
-<div class="splash" id="splash"><div class="splash-box">
-<div class="splash-symbol">۞</div><h1>نور القرآن</h1>
+
+<div class="splash" id="splash">
+<div class="splash-box">
+<div class="splash-symbol">۞</div>
+<h1>نور القرآن</h1>
 <p>القرآن الكريم بصوت الشيخ سيد سعيد<br>نسأل الله أن يجعل القرآن نوراً لقلوبنا</p>
 <button class="btn" id="enterBtn" style="width:100%;font-size:16px;padding:14px">دخول التطبيق</button>
 <p id="introStatus" class="status">اضغط دخول التطبيق للاستماع إلى المقدمة</p>
-</div></div>
+</div>
+</div>
+
 <audio id="introAudio" src="./azan_first_15_seconds.mp3" preload="auto" playsinline></audio>
 <audio id="adhanAudio" preload="auto" playsinline></audio>
-<header><div class="mark">۞</div><h1>نور القرآن</h1><p>القرآن الكريم • الشيخ سيد سعيد • الأذكار • مواقيت الصلاة</p></header>
+
+<header>
+<div class="mark">۞</div>
+<h1>نور القرآن</h1>
+<p>القرآن الكريم • الشيخ سيد سعيد • الأذكار • مواقيت الصلاة</p>
+</header>
+
 <main>
-<div class="clock"><div><small id="date">--</small><strong id="time">--:--:--</strong></div><div style="text-align:left"><small>الموقع</small><strong id="city" style="font-size:15px">المنوفية، مصر</strong></div></div>
+<div class="clock">
+<div><small id="date">--</small><strong id="time">--:--:--</strong></div>
+<div style="text-align:left"><small>الموقع</small><strong id="city" style="font-size:15px">المنوفية، مصر</strong></div>
+</div>
+
 <nav class="tabs">
-<button class="tab active" data-tab="quran">القرآن</button><button class="tab" data-tab="azkar">الأذكار</button><button class="tab" data-tab="prayer">الصلاة</button><button class="tab" data-tab="admin">الإدارة</button>
+<button class="tab active" data-tab="quran">القرآن</button>
+<button class="tab" data-tab="azkar">الأذكار</button>
+<button class="tab" data-tab="prayer">الصلاة</button>
+<button class="tab" data-tab="admin">الإدارة</button>
 </nav>
+
 <section class="active" id="quran">
-<div class="hero"><h2>وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</h2><p>اختر سورة لتشغيلها. السور المرتبطة بملفات صوتية ستظهر جاهزة للتشغيل.</p></div>
+<div class="hero">
+<h2>وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</h2>
+<p>اختر سورة لتشغيلها. السور المرتبطة بملفات صوتية ستظهر جاهزة للتشغيل.</p>
+</div>
 <input id="search" class="search" placeholder="ابحث عن سورة..." autocomplete="off">
-<div id="status" class="status">قائمة السور جاهزة.</div><div class="surah-list" id="surahs"></div>
+<div id="status" class="status">قائمة السور جاهزة.</div>
+<div class="surah-list" id="surahs"></div>
 </section>
+
 <section id="azkar">
-<div class="card"><h3>الأذكار اليومية</h3><div class="btnrow"><button class="btn" id="morningBtn">أذكار الصباح</button><button class="btn secondary" id="eveningBtn">أذكار المساء</button></div><div id="azkarList"></div></div>
-<div class="card" style="text-align:center"><h3>السبحة الإلكترونية</h3><div class="remaining" id="count">0</div><div class="btnrow" style="justify-content:center"><button class="btn" id="incBtn">سبّح (+1)</button><button class="btn secondary" id="resetBtn">تصفير</button></div></div>
+<div class="card">
+<h3>الأذكار اليومية</h3>
+<div class="btnrow">
+<button class="btn" id="morningBtn">أذكار الصباح</button>
+<button class="btn secondary" id="eveningBtn">أذكار المساء</button>
+</div>
+<div id="azkarList"></div>
+</div>
+<div class="card" style="text-align:center">
+<h3>السبحة الإلكترونية</h3>
+<div class="remaining" id="count">0</div>
+<div class="btnrow" style="justify-content:center">
+<button class="btn" id="incBtn">سبّح (+1)</button>
+<button class="btn secondary" id="resetBtn">تصفير</button>
+</div>
+</div>
 </section>
+
 <section id="prayer">
-<div class="card"><h3>مواقيت الصلاة</h3><div class="btnrow"><button class="btn" id="locateBtn">تحديد موقعي</button><button class="btn secondary" id="cityBtn">تغيير المدينة</button></div><div id="prayers">جارٍ تحميل المواقيت...</div></div>
-<div class="card next-box"><h3 id="nextPrayer">الصلاة القادمة</h3><div class="remaining" id="remainingTime">--:--:--</div><div class="btnrow" style="justify-content:center"><button class="btn" id="toggleAdhanBtn">تفعيل الأذان التلقائي</button><button class="btn secondary" id="testAdhanBtn">تجربة الأذان</button></div><div id="adhanStatus" class="status">الأذان التلقائي متوقف.</div></div>
-<div class="card"><h3>أصوات الأذان</h3><p class="status">الفجر: أذان الفجر المخصص.</p><p class="status">باقي الصلوات: أذان الشيخ نصر الدين طوبار.</p></div>
+<div class="card">
+<h3>مواقيت الصلاة</h3>
+<div class="btnrow">
+<button class="btn" id="locateBtn">تحديد موقعي</button>
+<button class="btn secondary" id="cityBtn">تغيير المدينة</button>
+</div>
+<div id="prayers">جارٍ تحميل المواقيت...</div>
+</div>
+
+<div class="card next-box">
+<h3 id="nextPrayer">الصلاة القادمة</h3>
+<div class="remaining" id="remainingTime">--:--:--</div>
+<div class="btnrow" style="justify-content:center">
+<button class="btn" id="toggleAdhanBtn">تفعيل الأذان التلقائي</button>
+<button class="btn secondary" id="testAdhanBtn">تجربة الأذان</button>
+</div>
+<div id="adhanStatus" class="status">الأذان التلقائي متوقف.</div>
+</div>
+
+<div class="card">
+<h3>أصوات الأذان</h3>
+<p class="status">الفجر: أذان الفجر المخصص.</p>
+<p class="status">باقي الصلوات: أذان الشيخ نصر الدين طوبار.</p>
+</div>
 </section>
+
 <section id="admin">
-<div class="card"><h3>لوحة ربط وإدارة الملفات الصوتية</h3><p class="status">ارفع ملف MP3 داخل مستودع GitHub أولاً، ثم اكتب اسمه هنا. الربط يُحفظ على هذا المتصفح.</p>
-<div class="field"><label for="surahSelect">اختر السورة</label><select id="surahSelect"></select></div>
-<div class="field"><label for="reciterInput">اسم القارئ</label><input id="reciterInput" value="الشيخ سيد سعيد"></div>
-<div class="field"><label for="filePathInput">اسم أو مسار ملف MP3</label><input id="filePathInput" placeholder="مثال: 006.mp3"></div>
-<div class="btnrow"><button class="btn" id="saveAudioBtn">حفظ وربط السورة</button><button class="btn secondary" id="clearAudioBtn">إزالة ربط السورة</button></div><div id="adminMsg" class="status"></div>
-</div></section>
+<div class="card">
+<h3>لوحة ربط وإدارة الملفات الصوتية</h3>
+<p class="status">ارفع ملف MP3 داخل مستودع GitHub أولاً، ثم اكتب اسمه هنا. الربط يُحفظ على هذا المتصفح.</p>
+<div class="field">
+<label for="surahSelect">اختر السورة</label>
+<select id="surahSelect"></select>
+</div>
+<div class="field">
+<label for="reciterInput">اسم القارئ</label>
+<input id="reciterInput" value="الشيخ سيد سعيد">
+</div>
+<div class="field">
+<label for="filePathInput">اسم أو مسار ملف MP3</label>
+<input id="filePathInput" placeholder="مثال: 006.mp3">
+</div>
+<div class="btnrow">
+<button class="btn" id="saveAudioBtn">حفظ وربط السورة</button>
+<button class="btn secondary" id="clearAudioBtn">إزالة ربط السورة</button>
+</div>
+<div id="adminMsg" class="status"></div>
+</div>
+</section>
 </main>
-<div class="player"><div class="player-inner"><div class="now"><b id="track">لم يتم اختيار سورة</b><small id="reciter">الشيخ سيد سعيد</small></div><audio id="audioPlayer" controls preload="metadata"></audio></div></div>
+
+<div class="player">
+<div class="player-inner">
+<div class="now">
+<b id="track">لم يتم اختيار سورة</b>
+<small id="reciter">الشيخ سيد سعيد</small>
+</div>
+<audio id="audioPlayer" controls preload="metadata"></audio>
+</div>
+</div>
+
 <script>
 "use strict";
+
 const $=id=>document.getElementById(id);
+
 const SURAHS=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
+
 const DEFAULT_MAP={39:{path:"alzumar.mp3",reciter:"الشيخ سيد سعيد"}};
-function getAudioMap(){try{return {...DEFAULT_MAP,...JSON.parse(localStorage.getItem("noor_audio_map")||"{}")};}catch(e){return {...DEFAULT_MAP};}}
-function setAudioMap(m){localStorage.setItem("noor_audio_map",JSON.stringify(m));}
+
+function getAudioMap(){
+  try{
+    return {...DEFAULT_MAP,...JSON.parse(localStorage.getItem("noor_audio_map")||"{}")};
+  }catch(e){
+    return {...DEFAULT_MAP};
+  }
+}
+
+function setAudioMap(m){
+  localStorage.setItem("noor_audio_map",JSON.stringify(m));
+}
+
 let activeIndex=null;
 const audioEl=$("audioPlayer");
-SURAHS.forEach((name,i)=>{const o=document.createElement("option");o.value=i+1;o.textContent=(i+1)+". "+name;$("surahSelect").appendChild(o);});
-function syncAdminFields(){const n=Number($("surahSelect").value),v=getAudioMap()[n];$("filePathInput").value=v?v.path:"";$("reciterInput").value=v?.reciter||"الشيخ سيد سعيد";}
+
+SURAHS.forEach((name,i)=>{
+  const o=document.createElement("option");
+  o.value=i+1;
+  o.textContent=(i+1)+". "+name;
+  $("surahSelect").appendChild(o);
+});
+
+function syncAdminFields(){
+  const n=Number($("surahSelect").value),v=getAudioMap()[n];
+  $("filePathInput").value=v?v.path:"";
+  $("reciterInput").value=v?.reciter||"الشيخ سيد سعيد";
+}
+
 $("surahSelect").addEventListener("change",syncAdminFields);
-function renderSurahs(filter=""){const map=getAudioMap(),el=$("surahs");el.innerHTML="";let linked=0;SURAHS.forEach((name,i)=>{const n=i+1,has=!!map[n]?.path;if(has)linked++;if(filter&&!name.includes(filter)&&String(n)!==filter)return;const b=document.createElement("button");b.className="surah"+(has?" has-audio":"");b.innerHTML=`<span class="num">${n}</span><span><b>${name}</b><small>${has?"ملف صوتي جاهز":"بانتظار ربط ملف MP3"}</small></span>`;b.addEventListener("click",()=>playSurah(n));el.appendChild(b);});$("status").textContent=`إجمالي السور: 114 • السور المربوطة صوتياً: ${linked}`;}
-function playSurah(n){const entry=getAudioMap()[n],name=SURAHS[n-1];activeIndex=n;$("track").textContent="سورة "+name;$("reciter").textContent=entry?.reciter||"الشيخ سيد سعيد";if(!entry?.path){audioEl.removeAttribute("src");audioEl.load();$("status").textContent=`سورة ${name} غير مربوطة بملف MP3 بعد. اربطها من الإدارة.`;return;}const path=entry.path.trim();audioEl.src=/^https?:\/\//i.test(path)?path:"./"+path.replace(/^\.?\//,"");audioEl.load();audioEl.play().catch(()=>$("status").textContent="اضغط تشغيل من المشغل لبدء التلاوة.");$("status").textContent="جاري تحميل سورة "+name;}
+
+function renderSurahs(filter=""){
+  const map=getAudioMap(),el=$("surahs");
+  el.innerHTML="";
+  let linked=0;
+
+  SURAHS.forEach((name,i)=>{
+    const n=i+1,has=!!map[n]?.path;
+    if(has)linked++;
+    if(filter&&!name.includes(filter)&&String(n)!==filter)return;
+
+    const b=document.createElement("button");
+    b.className="surah"+(has?" has-audio":"");
+    b.innerHTML=`<span class="num">${n}</span><span><b>${name}</b><small>${has?"ملف صوتي جاهز":"بانتظار ربط ملف MP3"}</small></span>`;
+    b.addEventListener("click",()=>playSurah(n));
+    el.appendChild(b);
+  });
+
+  $("status").textContent=`إجمالي السور: 114 • السور المربوطة صوتياً: ${linked}`;
+}
+
+function playSurah(n){
+  const entry=getAudioMap()[n],name=SURAHS[n-1];
+  activeIndex=n;
+  $("track").textContent="سورة "+name;
+  $("reciter").textContent=entry?.reciter||"الشيخ سيد سعيد";
+
+  if(!entry?.path){
+    audioEl.removeAttribute("src");
+    audioEl.load();
+    $("status").textContent=`سورة ${name} غير مربوطة بملف MP3 بعد. اربطها من الإدارة.`;
+    return;
+  }
+
+  const path=entry.path.trim();
+  audioEl.src=/^https?:\/\//i.test(path)?path:"./"+path.replace(/^\.?\//,"");
+  audioEl.load();
+  audioEl.play().catch(()=>$("status").textContent="اضغط تشغيل من المشغل لبدء التلاوة.");
+  $("status").textContent="جاري تحميل سورة "+name;
+}
+
 $("search").addEventListener("input",e=>renderSurahs(e.target.value.trim()));
-$("saveAudioBtn").addEventListener("click",()=>{const n=Number($("surahSelect").value),path=$("filePathInput").value.trim().replace(/^\/+/,"");if(!path){$("adminMsg").textContent="اكتب اسم ملف MP3 أولاً.";return;}const map=getAudioMap();map[n]={path,reciter:$("reciterInput").value.trim()||"الشيخ سيد سعيد"};setAudioMap(map);$("adminMsg").textContent="تم ربط سورة "+SURAHS[n-1]+" بالملف "+path;renderSurahs($("search").value.trim());});
-$("clearAudioBtn").addEventListener("click",()=>{const n=Number($("surahSelect").value),map=getAudioMap();delete map[n];setAudioMap(map);syncAdminFields();$("adminMsg").textContent="تمت إزالة الربط الصوتي.";renderSurahs($("search").value.trim());});
-document.querySelectorAll(".tab").forEach(tab=>tab.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));document.querySelectorAll("main section").forEach(x=>x.classList.remove("active"));tab.classList.add("active");$(tab.dataset.tab).classList.add("active");}));
-const MORNING=["أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.","اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.","سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته."];
-const EVENING=["أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.","اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.","أعوذ بكلمات الله التامات من شر ما خلق."];
-function showAzkar(arr){$("azkarList").innerHTML=arr.map(t=>`<div class="card"><p>${t}</p></div>`).join("");}
-$("morningBtn").addEventListener("click",()=>showAzkar(MORNING));$("eveningBtn").addEventListener("click",()=>showAzkar(EVENING));showAzkar(MORNING);
-let count=Number(localStorage.getItem("noor_tasbih")||"0");$("count").textContent=count;
-$("incBtn").addEventListener("click",()=>{count++;localStorage.setItem("noor_tasbih",String(count));$("count").textContent=count;});
-$("resetBtn").addEventListener("click",()=>{count=0;localStorage.setItem("noor_tasbih","0");$("count").textContent=count;});
-function tick(){const n=new Date();$("time").textContent=n.toLocaleTimeString("ar-EG");$("date").textContent=n.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});}tick();setInterval(tick,1000);
-const PRAYER_NAMES={Fajr:"الفجر",Dhuhr:"الظهر",Asr:"العصر",Maghrib:"المغرب",Isha:"العشاء"};
-let currentCity=localStorage.getItem("noor_city")||"Menouf",prayerData=null,adhanEnabled=localStorage.getItem("noor_adhan_enabled")==="true",prayerTimer=null,lastLoadedDate=new Date().toDateString();
-$("city").textContent=currentCity;const adhanAudio=$("adhanAudio");
-function prayerDate(v,day=0){const p=String(v||"").split(" ")[0].split(":").map(Number);if(p.length<2||p.some(Number.isNaN))return new Date(NaN);const d=new Date();d.setDate(d.getDate()+day);d.setHours(p[0],p[1],0,0);return d;}
-function nextPrayer(){if(!prayerData)return null;const now=new Date();for(const [key,name] of Object.entries(PRAYER_NAMES)){const d=prayerDate(prayerData[key]);if(d>now)return {key,name,date:d};}const [key,name]=Object.entries(PRAYER_NAMES)[0];return {key,name,date:prayerDate(prayerData[key],1)};}
-function updateAdhanButton(){$("toggleAdhanBtn").textContent=adhanEnabled?"إيقاف الأذان التلقائي":"تفعيل الأذان التلقائي";$("adhanStatus").textContent=adhanEnabled?"الأذان التلقائي مفعّل أثناء فتح التطبيق.":"الأذان التلقائي متوقف.";}
-function updateNextPrayer(){const p=nextPrayer();if(!p){$("nextPrayer").textContent="جارٍ تحميل المواقيت";$("remainingTime").textContent="--:--:--";return;}$("nextPrayer").textContent="الصلاة القادمة: "+p.name;let s=Math.max(0,Math.floor((p.date-Date.now())/1000));$("remainingTime").textContent=[Math.floor(s/3600),Math.floor(s%3600/60),s%60].map(x=>String(x).padStart(2,"0")).join(":");}
-async function playAdhan(key){const file=key==="Fajr"?"./azan fajr.mp3":"./azan nasr eldin_tobar_trimmed.mp3";try{adhanAudio.src=file;adhanAudio.currentTime=0;await adhanAudio.play();$("adhanStatus").textContent="يعمل الآن أذان "+PRAYER_NAMES[key];return true;}catch(e){$("adhanStatus").textContent="تعذر تشغيل الأذان. تحقق من اسم الملف.";return false;}}
-function scheduleNextPrayer(){clearTimeout(prayerTimer);if(!prayerData||!adhanEnabled)return;const p=nextPrayer();if(!p)return;const delay=p.date-Date.now();if(delay<0)return;prayerTimer=setTimeout(async()=>{await playAdhan(p.key);loadPrayerByCity(currentCity);},delay);}
-function renderPrayerTimes(t){prayerData=t;$("prayers").innerHTML=Object.entries(PRAYER_NAMES).map(([k,n])=>`<div class="prayer-row"><span>${n}</span><strong>${String(t[k]||"--").split(" ")[0]}</strong></div>`).join("")+`<div class="prayer-row"><span>الشروق</span><strong>${String(t.Sunrise||"--").split(" ")[0]}</strong></div>`;updateAdhanButton();updateNextPrayer();scheduleNextPrayer();}
-async function loadPrayerByCity(city){try{$("prayers").textContent="جارٍ تحميل مواقيت الصلاة...";const r=await fetch(`https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Egypt&method=5`);if(!r.ok)throw Error("network");const d=await r.json();if(d.code!==200)throw Error("api");renderPrayerTimes(d.data.timings);lastLoadedDate=new Date().toDateString();}catch(e){$("prayers").textContent="تعذر جلب المواقيت. تحقق من الإنترنت أو غيّر المدينة.";}}
-$("toggleAdhanBtn").addEventListener("click",()=>{adhanEnabled=!adhanEnabled;localStorage.setItem("noor_adhan_enabled",String(adhanEnabled));updateAdhanButton();scheduleNextPrayer();});
-$("testAdhanBtn").addEventListener("click",()=>playAdhan("Fajr"));
-$("cityBtn").addEventListener("click",()=>{const c=prompt("اكتب اسم المدينة بالإنجليزية أو العربية:");if(c&&c.trim()){currentCity=c.trim();localStorage.setItem("noor_city",currentCity);$("city").textContent=currentCity;loadPrayerByCity(currentCity);}});
-$("locateBtn").addEventListener("click",()=>{if(!navigator.geolocation){$("prayers").textContent="تحديد الموقع غير مدعوم.";return;}$("prayers").textContent="جارٍ تحديد الموقع...";navigator.geolocation.getCurrentPosition(async pos=>{try{const u=`https://api.aladhan.com/v1/timings?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&method=5`;const r=await fetch(u),d=await r.json();if(d.code!==200)throw Error();renderPrayerTimes(d.data.timings);$("city").textContent="موقعي الحالي";}catch(e){$("prayers").textContent="تعذر تحديد المواقيت."; }},()=>{$("prayers").textContent="لم يتم السماح بتحديد الموقع.";});});
-$("enterBtn").addEventListener("click",async()=>{const splash=$("splash");$("enterBtn").disabled=true;splash.classList.add("hide");setTimeout(()=>splash.remove(),500);try{const intro=$("introAudio");intro.currentTime=0;await intro.play();}catch(e){$("introStatus").textContent="مرحباً بك في نور القرآن";}loadPrayerByCity(currentCity);});
-syncAdminFields();renderSurahs();updateAdhanButton();updateNextPrayer();loadPrayerByCity(currentCity);
-setInterval(()=>{updateNextPrayer();if(lastLoadedDate!==new Date().toDateString())loadPrayerByCity(currentCity);},1000);
+
+$("saveAudioBtn").addEventListener("click",()=>{
+  const n=Number($("surahSelect").value);
+  const path=$("filePathInput").value.trim().replace(/^\/+/,"");
+
+  if(!path){
+    $("adminMsg").textContent="اكتب اسم ملف MP3 أولاً.";
+    return;
+  }
+
+  const map=getAudioMap();
+  map[n]={path,reciter:$("reciterInput").value.trim()||"الشيخ سيد سعيد"};
+  setAudioMap(map);
+  $("adminMsg").textContent="تم ربط سورة "+SURAHS[n-1]+" بالملف "+path;
+  renderSurahs($("search").value.trim());
+});
+
+$("clearAudioBtn").addEventListener("click",()=>{
+  const n=Number($("surahSelect").value),map=getAudioMap();
+  delete map[n];
+  setAudioMap(map);
+  syncAdminFields();
+  $("adminMsg").textContent="تمت إزالة الربط الصوتي.";
+  renderSurahs($("search").value.trim());
+});
+
+document.querySelectorAll(".tab").forEach(tab=>{
+  tab.addEventListener("click",()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+    document.querySelectorAll("main section").forEach(x=>x.classList.remove("active"));
+    tab.classList.add("active");
+    $(tab.dataset.tab).classList.add("active");
+  });
+});
+
+const MORNING=[
+"أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.",
+"اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.",
+"سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته."
+];
+
+const EVENING=[
+"أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له.",
+"اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.",
+"أعوذ بكلمات الله التامات من شر ما خلق."
+];
+
+function showAzkar(arr){
+  $("azkarList").innerHTML=arr.map(t=>`<div class="card"><p>${t}</p></div>`).join("");
+}
+
+$("morningBtn").addEventListener("click",()=>showAzkar(MORNING));
+$("eveningBtn").addEventListener("click",()=>showAzkar(EVENING));
+showAzkar(MORNING);
+
+let count=Number(localStorage.getItem("noor_tasbih")||"0");
+$("count").textContent=count;
+
+$("incBtn").addEventListener("click",()=>{
+  count++;
+  localStorage.setItem("noor_tasbih",String(count));
+  $("count").textContent=count;
+});
+
+$("resetBtn").addEventListener("click",()=>{
+  count=0;
+  localStorage.setItem("noor_tasbih","0");
+  $("count").textContent=count;
+});
+
+function tick(){
+  const n=new Date();
+  $("time").textContent=n.toLocaleTimeString("ar-EG");
+  $("date").textContent=n.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+}
+
+tick();
+setInterval(tick,1000);
+
+const PRAYER_NAMES={
+  Fajr:"الفجر",
+  Dhuhr:"الظهر",
+  Asr:"العصر",
+  Maghrib:"المغرب",
+  Isha:"العشاء"
+};
+
+let currentCity=localStorage.getItem("noor_city")||"Menouf";
+let prayerData=null;
+let adhanEnabled=localStorage.getItem("noor_adhan_enabled")==="true";
+let prayerTimer=null;
+let lastLoadedDate=new Date().toDateString();
+
+$("city").textContent=currentCity;
+const adhanAudio=$("adhanAudio");
+
+function prayerDate(v,day=0){
+  const p=String(v||"").split(" ")[0].split(":").map(Number);
+  if(p.length<2||p.some(Number.isNaN))return new Date(NaN);
+  const d=new Date();
+  d.setDate(d.getDate()+day);
+  d.setHours(p[0],p[1],0,0);
+  return d;
+}
+
+function nextPrayer(){
+  if(!prayerData)return null;
+  const now=new Date();
+
+  for(const [key,name] of Object.entries(PRAYER_NAMES)){
+    const d=prayerDate(prayerData[key]);
+    if(d>now)return {key,name,date:d};
+  }
+
+  const [key,name]=Object.entries(PRAYER_NAMES)[0];
+  return {key,name,date:prayerDate(prayerData[key],1)};
+}
+
+function updateAdhanButton(){
+  $("toggleAdhanBtn").textContent=adhanEnabled?"إيقاف الأذان التلقائي":"تفعيل الأذان التلقائي";
+  $("adhanStatus").textContent=adhanEnabled?"الأذان التلقائي مفعّل أثناء فتح التطبيق.":"الأذان التلقائي متوقف.";
+}
+
+function updateNextPrayer(){
+  const p=nextPrayer();
+
+  if(!p){
+    $("nextPrayer").textContent="جارٍ تحميل المواقيت";
+    $("remainingTime").textContent="--:--:--";
+    return;
+  }
+
+  $("nextPrayer").textContent="الصلاة القادمة: "+p.name;
+  let s=Math.max(0,Math.floor((p.date-Date.now())/1000));
+
+  $("remainingTime").textContent=[
+    Math.floor(s/3600),
+    Math.floor(s%3600/60),
+    s%60
+  ].map(x=>String(x).padStart(2,"0")).join(":");
+}
+
+/* تم تصحيح أسماء ملفات الأذان */
+async function playAdhan(key){
+  const file=key==="Fajr"
+    ?"./azan_fajr.mp3"
+    :"./azan_nasr_eldin_tobar_trimmed.mp3";
+
+  try{
+    adhanAudio.pause();
+    adhanAudio.src=file;
+    adhanAudio.load();
+    adhanAudio.currentTime=0;
+    await adhanAudio.play();
+
+    $("adhanStatus").textContent="يعمل الآن أذان "+PRAYER_NAMES[key];
+    return true;
+
+  }catch(e){
+    $("adhanStatus").textContent="تعذر تشغيل الأذان. تحقق من الإنترنت واسم الملف.";
+    return false;
+  }
+}
+
+function scheduleNextPrayer(){
+  clearTimeout(prayerTimer);
+
+  if(!prayerData||!adhanEnabled)return;
+
+  const p=nextPrayer();
+  if(!p)return;
+
+  const delay=p.date-Date.now();
+  if(delay<0)return;
+
+  prayerTimer=setTimeout(async()=>{
+    await playAdhan(p.key);
+    loadPrayerByCity(currentCity);
+  },delay);
+}
+
+function renderPrayerTimes(t){
+  prayerData=t;
+
+  $("prayers").innerHTML=
+    Object.entries(PRAYER_NAMES).map(([k,n])=>
+      `<div class="prayer-row"><span>${n}</span><strong>${String(t[k]||"--").split(" ")[0]}</strong></div>`
+    ).join("")+
+    `<div class="prayer-row"><span>الشروق</span><strong>${String(t.Sunrise||"--").split(" ")[0]}</strong></div>`;
+
+  updateAdhanButton();
+  updateNextPrayer();
+  scheduleNextPrayer();
+}
+
+async function loadPrayerByCity(city){
+  try{
+    $("prayers").textContent="جارٍ تحميل مواقيت الصلاة...";
+
+    const r=await fetch(
+      `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Egypt&method=5`
+    );
+
+    if(!r.ok)throw Error("network");
+
+    const d=await r.json();
+    if(d.code!==200)throw Error("api");
+
+    renderPrayerTimes(d.data.timings);
+    lastLoadedDate=new Date().toDateString();
+
+  }catch(e){
+    $("prayers").textContent="تعذر جلب المواقيت. تحقق من الإنترنت أو غيّر المدينة.";
+  }
+}
+
+$("toggleAdhanBtn").addEventListener("click",()=>{
+  adhanEnabled=!adhanEnabled;
+  localStorage.setItem("noor_adhan_enabled",String(adhanEnabled));
+  updateAdhanButton();
+  scheduleNextPrayer();
+});
+
+/* زر التجربة يشغل أذان الصلوات العادية */
+$("testAdhanBtn").addEventListener("click",()=>{
+  playAdhan("Dhuhr");
+});
+
+$("cityBtn").addEventListener("click",()=>{
+  const c=prompt("اكتب اسم المدينة بالإنجليزية أو العربية:");
+
+  if(c&&c.trim()){
+    currentCity=c.trim();
+    localStorage.setItem("noor_city",currentCity);
+    $("city").textContent=currentCity;
+    loadPrayerByCity(currentCity);
+  }
+});
+
+$("locateBtn").addEventListener("click",()=>{
+  if(!navigator.geolocation){
+    $("prayers").textContent="تحديد الموقع غير مدعوم.";
+    return;
+  }
+
+  $("prayers").textContent="جارٍ تحديد الموقع...";
+
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    try{
+      const u=`https://api.aladhan.com/v1/timings?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&method=5`;
+      const r=await fetch(u);
+      const d=await r.json();
+
+      if(d.code!==200)throw Error();
+
+      renderPrayerTimes(d.data.timings);
+      $("city").textContent="موقعي الحالي";
+
+    }catch(e){
+      $("prayers").textContent="تعذر تحديد المواقيت.";
+    }
+  },()=>{
+    $("prayers").textContent="لم يتم السماح بتحديد الموقع.";
+  });
+});
+
+$("enterBtn").addEventListener("click",async()=>{
+  const splash=$("splash");
+  $("enterBtn").disabled=true;
+  splash.classList.add("hide");
+  setTimeout(()=>splash.remove(),500);
+
+  try{
+    const intro=$("introAudio");
+    intro.currentTime=0;
+    await intro.play();
+  }catch(e){
+    $("introStatus").textContent="مرحباً بك في نور القرآن";
+  }
+
+  loadPrayerByCity(currentCity);
+});
+
+syncAdminFields();
+renderSurahs();
+updateAdhanButton();
+updateNextPrayer();
+loadPrayerByCity(currentCity);
+
+setInterval(()=>{
+  updateNextPrayer();
+
+  if(lastLoadedDate!==new Date().toDateString()){
+    loadPrayerByCity(currentCity);
+  }
+},1000);
+
 </script>
 </body>
 </html>
