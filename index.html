@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#0b241e">
 <link rel="manifest" href="manifest.json">
 <title>نور القرآن | الشيخ سيد سعيد</title>
+
 <style>
 :root{--bg:#081b15;--panel:#102a21;--panel2:#16382b;--gold:#d8b66a;--text:#f5f1e7;--muted:#b8c7bd;--line:#29483a;--accent:#1f6f4a}
 *{box-sizing:border-box}
@@ -61,21 +62,26 @@ audio{width:100%;height:38px}
 .splash h1{font-size:32px;margin-bottom:8px}
 .splash p{color:#e4d8be;line-height:1.9;margin:0 0 22px;font-size:14px}
 .enter-btn{width:100%;font-size:16px;padding:14px;border-radius:14px}
-.intro-note{font-size:11px!important;color:var(--muted)!important;margin:12px 0 0!important}
+.intro-note{font-size:12px!important;color:var(--muted)!important;margin:12px 0 0!important;min-height:22px}
 @media(max-width:390px){.surah-list{grid-template-columns:1fr}.tabs{gap:4px}.tab{font-size:12px;padding:9px 3px}}
 </style>
 </head>
+
 <body>
 
+<!-- شاشة بداية التطبيق -->
 <div class="splash" id="splash">
-<div class="splash-box">
-<div class="splash-symbol">۞</div>
-<h1>نور القرآن</h1>
-<p>القرآن الكريم بصوت الشيخ سيد سعيد<br>نسأل الله أن يجعل القرآن نوراً لقلوبنا</p>
-<button class="btn enter-btn" id="enterBtn">دخول التطبيق</button>
-<p class="intro-note">يمكنك وضع ملف المقدمة الصوتية باسم intro.mp3 بجوار ملف التطبيق</p>
+  <div class="splash-box">
+    <div class="splash-symbol">۞</div>
+    <h1>نور القرآن</h1>
+    <p>القرآن الكريم بصوت الشيخ سيد سعيد<br>نسأل الله أن يجعل القرآن نوراً لقلوبنا</p>
+    <button class="btn enter-btn" id="enterBtn">دخول التطبيق</button>
+    <p class="intro-note" id="introStatus">اضغط دخول التطبيق للاستماع إلى الأذان</p>
+  </div>
 </div>
-</div>
+
+<!-- ملف صوت المقدمة -->
+<audio id="introAudio" src="./intro.mp3" preload="auto" playsinline></audio>
 
 <header>
 <div class="mark">۞</div>
@@ -437,12 +443,25 @@ $("prayers").textContent="لم يتم السماح بالوصول للموقع."
 });
 });
 
-/* تشغيل المقدمة بعد ضغط المستخدم */
-$("enterBtn").addEventListener("click",async()=>{
-const intro=new Audio("./intro.mp3");
-intro.preload="auto";
-intro.play().catch(()=>{});
+/* تشغيل صوت الأذان عند ضغط زر دخول التطبيق */
+const introAudio=$("introAudio");
+const introStatus=$("introStatus");
+const enterBtn=$("enterBtn");
+
+enterBtn.addEventListener("click",async()=>{
+enterBtn.disabled=true;
+enterBtn.textContent="جاري تشغيل الأذان...";
+introStatus.textContent="";
+
+try{
+introAudio.currentTime=0;
+await introAudio.play();
 $("splash").classList.add("hide");
+}catch(error){
+introStatus.textContent="لم نتمكن من تشغيل الصوت. تأكد أن ملف intro.mp3 موجود بجانب index.html على GitHub.";
+enterBtn.disabled=false;
+enterBtn.textContent="حاول تشغيل الأذان مرة أخرى";
+}
 });
 
 if("serviceWorker" in navigator){
