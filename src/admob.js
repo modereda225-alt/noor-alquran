@@ -30,11 +30,14 @@ async function initializeAds() {
       let consent = await AdMob.requestConsentInfo();
 
       if (consent.isConsentFormAvailable && consent.status === AdmobConsentStatus.REQUIRED) {
-        consent = await AdMob.showConsentForm();
+        await AdMob.showConsentForm();
+        consent = await AdMob.requestConsentInfo();
       }
 
-      if (consent.status === AdmobConsentStatus.REQUIRED ||
-          consent.status === AdmobConsentStatus.UNKNOWN) {
+      // UMP's canRequestAds is the authoritative gate. UNKNOWN alone does
+      // not mean ads are blocked; the SDK may still permit a request.
+      if (consent.canRequestAds === false) {
+        console.info("AdMob: consent does not currently allow ad requests.");
         return false;
       }
 
