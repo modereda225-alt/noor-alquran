@@ -1,0 +1,17 @@
+{
+  "name": "noor-alquran",
+  "version": "1.0.0",
+  "private": true,
+  "description": "نور القرآن - تطبيق القرآن الكريم",
+  "scripts": {
+    "build": "node scripts/build-web.mjs",
+    "android:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3"
+  }
+}
