@@ -10,3 +10,6 @@ for (const file of rootFiles) {
   }
 }
 console.log("Web app prepared in www/");
+
+await mkdir("www/assets", { recursive: true });
+await copyFile("assets/icon.svg", "www/assets/icon.svg");
