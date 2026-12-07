@@ -73,7 +73,7 @@ jobs:
               if (gradle[i] === '}' && --depth === 0) { close = i; break; }
             }
             if (close < 0) throw new Error('Could not find end of android block');
-            gradle = gradle.slice(0, close) + signing + '\\n' + gradle.slice(close);
+            gradle = gradle.slice(0, close) + signing + '\n' + gradle.slice(close);
             writeFileSync(path, gradle);
           }
           NODE
