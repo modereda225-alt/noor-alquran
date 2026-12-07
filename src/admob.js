@@ -7,54 +7,81 @@ import {
 } from "@capacitor-community/admob";
 
 const TEST_BANNER_ID = "ca-app-pub-3940256099942544/6300978111";
-// Production unit created in AdMob; enable after the test banner is verified:
-// ca-app-pub-9613864768280934/4250817647
-
 let sdkReady = false;
-let bannerVisible = false;
 let sdkPromise = null;
+let bannerPromise = null;
+let bannerVisible = false;
 
 function setBannerHeight(height) {
-  const safeHeight = Number.isFinite(Number(height)) ? Math.max(0, Number(height)) : 0;
-  document.documentElement.style.setProperty("--ad-banner-height", safeHeight + "px");
+  const value = Number.isFinite(Number(height)) ? Math.max(0, Number(height)) : 0;
+  document.documentElement.style.setProperty("--ad-banner-height", value + "px");
+}
+
+function report(message, isError = false) {
+  let node = document.getElementById("admobStatus");
+  if (!node) {
+    const section = document.getElementById("azkar");
+    if (!section) return;
+    node = document.createElement("div");
+    node.id = "admobStatus";
+    node.style.cssText = "margin:10px 0;padding:9px 12px;border:1px solid #8c7742;border-radius:10px;background:#0c2119;color:#e4d8be;font-size:12px;text-align:center;direction:rtl";
+    section.appendChild(node);
+  }
+  node.textContent = message;
+  node.style.borderColor = isError ? "#b75b5b" : "#8c7742";
+}
+
+function isAudioPlaying() {
+  return ["audioPlayer", "adhanAudio", "introAudio"].some(id => {
+    const audio = document.getElementById(id);
+    return !!audio && !audio.paused && !audio.ended;
+  });
 }
 
 async function initializeAds() {
-  if (Capacitor.getPlatform() !== "android") return false;
+  if (Capacitor.getPlatform() !== "android") {
+    report("الإعلانات تعمل داخل نسخة أندرويد فقط.", true);
+    return false;
+  }
   if (sdkReady) return true;
   if (sdkPromise) return sdkPromise;
 
   sdkPromise = (async () => {
     try {
-      // Follow UMP's required order: request consent, show any required
-      // form, then initialize the Mobile Ads SDK only when requests are allowed.
+      report("جاري التحقق من موافقة الإعلانات...");
       let consent = await AdMob.requestConsentInfo();
 
-      if (consent.isConsentFormAvailable && consent.status === AdmobConsentStatus.REQUIRED) {
+      if (consent?.isConsentFormAvailable && consent.status === AdmobConsentStatus.REQUIRED) {
+        report("جاري عرض نموذج موافقة الإعلانات...");
         consent = await AdMob.showConsentForm();
       }
 
       if (!consent || consent.canRequestAds !== true) {
-        console.info("AdMob: consent does not currently allow ad requests.", consent);
+        report("لم تسمح إعدادات الموافقة بطلب الإعلانات حتى الآن. راجع إعدادات رسائل الخصوصية في AdMob.", true);
+        console.warn("AdMob consent does not allow requests:", consent);
         return false;
       }
 
+      report("تمت الموافقة. جاري تشغيل خدمة الإعلانات...");
       await AdMob.initialize();
 
       await AdMob.addListener("bannerAdSizeChanged", size => {
-        if (size && size.height) setBannerHeight(size.height);
+        if (size && size.height > 0) setBannerHeight(size.height);
       });
       await AdMob.addListener("bannerAdLoaded", () => {
-        console.info("AdMob: test banner loaded.");
+        report("تم تحميل إعلان الاختبار بنجاح.");
+        console.info("AdMob test banner loaded");
       });
       await AdMob.addListener("bannerAdFailedToLoad", error => {
-        console.warn("AdMob: banner failed to load:", error);
+        report("جوجل لم يحمّل الإعلان: " + (error?.message || JSON.stringify(error)), true);
+        console.warn("AdMob banner failed to load:", error);
       });
 
       sdkReady = true;
       return true;
     } catch (error) {
-      console.warn("AdMob initialization skipped:", error);
+      report("تعذر تشغيل AdMob: " + (error?.message || String(error)), true);
+      console.error("AdMob initialization failed:", error);
       return false;
     } finally {
       sdkPromise = null;
@@ -64,61 +91,60 @@ async function initializeAds() {
   return sdkPromise;
 }
 
-function isAudioPlaying() {
-  return ["audioPlayer", "adhanAudio", "introAudio"].some(id => {
-    const audio = document.getElementById(id);
-    return audio && !audio.paused && !audio.ended;
-  });
-}
-
 async function updateBannerVisibility() {
   if (Capacitor.getPlatform() !== "android") return;
-
   const activeTab = document.querySelector(".tab.active");
-  const shouldShow = !!activeTab &&
-    activeTab.dataset.tab === "azkar" &&
-    !isAudioPlaying();
+  const shouldShow = activeTab?.dataset.tab === "azkar" && !isAudioPlaying();
 
   if (!shouldShow) {
     if (bannerVisible) {
       try { await AdMob.hideBanner(); } catch (error) {
-        console.warn("AdMob banner hide:", error);
+        console.warn("AdMob hide failed:", error);
       }
-      bannerVisible = false;
     }
+    bannerVisible = false;
     setBannerHeight(0);
     return;
   }
 
-  if (bannerVisible) return;
-  const ready = await initializeAds();
-  if (!ready) return;
-  const stillShouldShow = document.querySelector('.tab.active')?.dataset.tab === 'azkar' && !isAudioPlaying();
-  if (!stillShouldShow) return;
+  if (bannerVisible || bannerPromise) return;
+  bannerPromise = (async () => {
+    try {
+      const ready = await initializeAds();
+      if (!ready) return;
+      if (document.querySelector(".tab.active")?.dataset.tab !== "azkar" || isAudioPlaying()) return;
 
-  try {
-    await AdMob.showBanner({
-      adId: TEST_BANNER_ID,
-      adSize: BannerAdSize.ADAPTIVE_BANNER,
-      position: BannerAdPosition.BOTTOM_CENTER,
-      margin: 0,
-      isTesting: true
-    });
-    bannerVisible = true;
-    if (document.querySelector('.tab.active')?.dataset.tab !== 'azkar' || isAudioPlaying()) {
-      await AdMob.hideBanner();
+      report("جاري طلب إعلان تجريبي من Google...");
+      await AdMob.showBanner({
+        adId: TEST_BANNER_ID,
+        adSize: BannerAdSize.ADAPTIVE_BANNER,
+        position: BannerAdPosition.BOTTOM_CENTER,
+        margin: 0,
+        isTesting: true
+      });
+      bannerVisible = true;
+      report("تم إرسال طلب الإعلان. في انتظار رد Google...");
+      if (document.querySelector(".tab.active")?.dataset.tab !== "azkar" || isAudioPlaying()) {
+        await AdMob.hideBanner();
+        bannerVisible = false;
+        setBannerHeight(0);
+      }
+    } catch (error) {
       bannerVisible = false;
       setBannerHeight(0);
+      report("فشل عرض الإعلان: " + (error?.message || String(error)), true);
+      console.error("AdMob showBanner failed:", error);
+    } finally {
+      bannerPromise = null;
     }
-  } catch (error) {
-    bannerVisible = false;
-    setBannerHeight(0);
-    console.warn("AdMob banner failed:", error);
-  }
+  })();
+  return bannerPromise;
 }
 
-document.querySelectorAll(".tab").forEach(tab => {
-  tab.addEventListener("click", () => setTimeout(updateBannerVisibility, 0));
+// Delegated click handling is resilient to tab elements being recreated.
+document.addEventListener("click", event => {
+  const tab = event.target?.closest?.(".tab");
+  if (tab) setTimeout(updateBannerVisibility, 150);
 });
 
 ["audioPlayer", "adhanAudio", "introAudio"].forEach(id => {
@@ -132,3 +158,6 @@ document.querySelectorAll(".tab").forEach(tab => {
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) updateBannerVisibility();
 });
+
+// Initial check plus a delayed retry in case the native Android view is not ready yet.
+setTimeout(updateBannerVisibility, 1000);
