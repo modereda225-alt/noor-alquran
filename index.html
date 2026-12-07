@@ -736,6 +736,13 @@ async function playAdhan(key){
   }
 }
 
+adhanAudio.addEventListener("timeupdate",()=>{
+  if(adhanAudio.src.includes("azan_nasr_eldin_tobar_trimmed.mp3") && adhanAudio.currentTime>=264){
+    adhanAudio.pause();
+    adhanAudio.currentTime=264;
+  }
+});
+
 async function syncNativeAdhan(){
   const nativePlugin=window.Capacitor?.Plugins?.AdhanScheduler;
   if(!nativePlugin||!prayerData)return false;
