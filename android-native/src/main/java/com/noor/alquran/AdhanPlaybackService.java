@@ -12,6 +12,8 @@ import android.media.MediaPlayer;
 import android.content.res.AssetFileDescriptor;
 import android.os.Build;
 import android.os.IBinder;
+import android.os.Handler;
+import android.os.Looper;
 import androidx.core.app.NotificationCompat;
 import java.io.IOException;
 
@@ -53,8 +55,15 @@ public class AdhanPlaybackService extends Service {
             afd.close();
             player.setOnCompletionListener(mp -> stopSelf(startId));
             player.setOnErrorListener((mp, what, extra) -> { stopSelf(startId); return true; });
+            player.setOnPreparedListener(mp -> {
+                mp.start();
+                if ("azan_nasr_eldin_tobar_trimmed.mp3".equals(name)) {
+                    new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                        if (player == mp) stopSelf(startId);
+                    }, 264000L);
+                }
+            });
             player.prepare();
-            player.start();
         } catch (Exception e) {
             stopSelf(startId);
         }
