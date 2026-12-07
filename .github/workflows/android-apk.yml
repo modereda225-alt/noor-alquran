@@ -40,6 +40,7 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_KEYSTORE_FILE: ${{ github.workspace }}/android/noor-quran-release.jks
         run: |
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/noor-quran-release.jks
           test -s android/noor-quran-release.jks
@@ -76,11 +77,6 @@ jobs:
             writeFileSync(path, gradle);
           }
           NODE
-        env:
-          ANDROID_KEYSTORE_FILE: ${{ github.workspace }}/android/noor-quran-release.jks
-          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
-          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
-          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
       - name: Build signed release APK
         working-directory: android
         run: |
