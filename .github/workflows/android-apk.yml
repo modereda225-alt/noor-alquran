@@ -87,8 +87,8 @@ jobs:
           let gradle = readFileSync(path, 'utf8');
           const versionCode = Number(process.env.BUILD_NUMBER) + 1;
           if (!Number.isSafeInteger(versionCode) || versionCode < 2) throw new Error('Invalid Android version code');
-          gradle = gradle.replace(/versionCode\\s+\\d+/, 'versionCode ' + versionCode);
-          gradle = gradle.replace(/versionName\\s+["'][^"']*["']/, 'versionName "1.0.' + versionCode + '"');
+          gradle = gradle.replace(/versionCode[ ]+[0-9]+/, 'versionCode ' + versionCode);
+          gradle = gradle.replace(/versionName[ ]+["'][^"']*["']/, 'versionName "1.0.' + versionCode + '"');
           if (!gradle.includes('versionCode ' + versionCode)) throw new Error('Could not set Android versionCode');
           writeFileSync(path, gradle);
           console.log('Android versionCode=' + versionCode);
