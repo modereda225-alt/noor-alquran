@@ -21,7 +21,7 @@ main{max-width:720px;margin:auto;padding:14px}
 .clock{display:flex;justify-content:space-between;align-items:center}
 .clock strong{display:block;font-size:20px;color:var(--gold)}
 small,.status{color:var(--muted)}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:14px}
 .tab,.btn{border:1px solid var(--gold);background:var(--gold);color:#13241d;border-radius:11px;padding:10px 8px;font-weight:700;cursor:pointer}
 .tab{background:var(--panel);color:var(--muted);border-color:var(--line);font-size:13px}
 .tab.active{background:var(--gold);color:#14251e}
@@ -89,7 +89,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </div>
 
 <nav class="tabs">
-<button class="tab active" data-tab="quran">السور الصوتية</button>
 <button class="tab" data-tab="mushaf">المصحف</button>
 <button class="tab" data-tab="reciters">القراء</button>
 <button class="tab" data-tab="azkar">الأذكار</button>
@@ -97,16 +96,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <button class="tab" data-tab="calendar">التقويم</button>
 
 </nav>
-
-<section class="active" id="quran">
-<div class="hero">
-<h2>وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</h2>
-<p>اختر سورة لتشغيلها. السور المرتبطة بملفات صوتية ستظهر جاهزة للتشغيل.</p>
-</div>
-<input id="search" class="search" placeholder="ابحث عن سورة..." autocomplete="off">
-<div id="status" class="status">قائمة السور جاهزة.</div>
-<div class="surah-list" id="surahs"></div>
-</section>
 
 <!-- قسم القراء الجديد -->
 
@@ -208,29 +197,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </div>
 </section>
 
-<section id="admin">
-<div class="card">
-<h3>لوحة ربط وإدارة الملفات الصوتية</h3>
-<p class="status">ارفع ملف MP3 داخل مستودع GitHub أولاً، ثم اكتب اسمه هنا. الربط يُحفظ على هذا المتصفح.</p>
-<div class="field">
-<label for="surahSelect">اختر السورة</label>
-<select id="surahSelect"></select>
-</div>
-<div class="field">
-<label for="reciterInput">اسم القارئ</label>
-<input id="reciterInput" value="الشيخ سيد سعيد">
-</div>
-<div class="field">
-<label for="filePathInput">اسم أو مسار ملف MP3</label>
-<input id="filePathInput" placeholder="مثال: 006.mp3">
-</div>
-<div class="btnrow">
-<button class="btn" id="saveAudioBtn">حفظ وربط السورة</button>
-<button class="btn secondary" id="clearAudioBtn">إزالة ربط السورة</button>
-</div>
-<div id="adminMsg" class="status"></div>
-</div>
-</section>
 </main>
 
 <div class="player">
@@ -250,106 +216,7 @@ const $=id=>document.getElementById(id);
 
 const SURAHS=["الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس","هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه","الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم","لقمان","السجدة","الأحزاب","سبأ","فاطر","يس","الصافات","ص","الزمر","غافر","فصلت","الشورى","الزخرف","الدخان","الجاثية","الأحقاف","محمد","الفتح","الحجرات","ق","الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة","الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج","نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس","التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد","الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات","القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر","المسد","الإخلاص","الفلق","الناس"];
 
-const DEFAULT_MAP={39:{path:"alzumar.mp3",reciter:"الشيخ سيد سعيد"}};
 
-function getAudioMap(){
-  try{
-    return {...DEFAULT_MAP,...JSON.parse(localStorage.getItem("noor_audio_map")||"{}")};
-  }catch(e){
-    return {...DEFAULT_MAP};
-  }
-}
-
-function setAudioMap(m){
-  localStorage.setItem("noor_audio_map",JSON.stringify(m));
-}
-
-let activeIndex=null;
-const audioEl=$("audioPlayer");
-
-SURAHS.forEach((name,i)=>{
-  const o=document.createElement("option");
-  o.value=i+1;
-  o.textContent=(i+1)+". "+name;
-  $("surahSelect").appendChild(o);
-});
-
-function syncAdminFields(){
-  const n=Number($("surahSelect").value),v=getAudioMap()[n];
-  $("filePathInput").value=v?v.path:"";
-  $("reciterInput").value=v?.reciter||"الشيخ سيد سعيد";
-}
-
-$("surahSelect").addEventListener("change",syncAdminFields);
-
-function renderSurahs(filter=""){
-  const map=getAudioMap(),el=$("surahs");
-  el.innerHTML="";
-  let linked=0;
-
-  SURAHS.forEach((name,i)=>{
-    const n=i+1,has=!!map[n]?.path;
-    if(has)linked++;
-    if(filter&&!name.includes(filter)&&String(n)!==filter)return;
-
-    const b=document.createElement("button");
-    b.className="surah"+(has?" has-audio":"");
-    b.innerHTML=`<span class="num">${n}</span><span><b>${name}</b><small>${has?"ملف صوتي جاهز":"بانتظار ربط ملف MP3"}</small></span>`;
-    b.addEventListener("click",()=>playSurah(n));
-    el.appendChild(b);
-  });
-
-  $("status").textContent=`إجمالي السور: 114 • السور المربوطة صوتياً: ${linked}`;
-}
-
-function playSurah(n){
-  const entry=getAudioMap()[n],name=SURAHS[n-1];
-  activeIndex=n;
-  $("track").textContent="سورة "+name;
-  $("reciter").textContent=entry?.reciter||"الشيخ سيد سعيد";
-
-  if(!entry?.path){
-    audioEl.removeAttribute("src");
-    audioEl.load();
-    $("status").textContent=`سورة ${name} غير مربوطة بملف MP3 بعد. اربطها من الإدارة.`;
-    return;
-  }
-
-  const path=entry.path.trim();
-  audioEl.src=/^https?:\/\//i.test(path)?path:"./"+path.replace(/^\.?\//,"");
-  audioEl.load();
-  audioEl.play().catch(()=>$("status").textContent="اضغط تشغيل من المشغل لبدء التلاوة.");
-  $("status").textContent="جاري تحميل سورة "+name;
-}
-
-$("search").addEventListener("input",e=>renderSurahs(e.target.value.trim()));
-
-$("saveAudioBtn").addEventListener("click",()=>{
-  const n=Number($("surahSelect").value);
-  const path=$("filePathInput").value.trim().replace(/^\/+/,"");
-
-  if(!path){
-    $("adminMsg").textContent="اكتب اسم ملف MP3 أولاً.";
-    return;
-  }
-
-  const map=getAudioMap();
-  map[n]={path,reciter:$("reciterInput").value.trim()||"الشيخ سيد سعيد"};
-  setAudioMap(map);
-  $("adminMsg").textContent="تم ربط سورة "+SURAHS[n-1]+" بالملف "+path;
-  renderSurahs($("search").value.trim());
-});
-
-$("clearAudioBtn").addEventListener("click",()=>{
-  const n=Number($("surahSelect").value),map=getAudioMap();
-  delete map[n];
-  setAudioMap(map);
-  syncAdminFields();
-  $("adminMsg").textContent="تمت إزالة الربط الصوتي.";
-  renderSurahs($("search").value.trim());
-});
-
-/* التنقل بين الأقسام */
 document.querySelectorAll(".tab").forEach(tab=>{
   tab.addEventListener("click",()=>{
     document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
@@ -897,9 +764,7 @@ $("enterBtn").addEventListener("click",async()=>{
   loadPrayerByCity(currentCity);
 });
 
-/* تشغيل الإعدادات الأولية */
-syncAdminFields();
-renderSurahs();
+
 updateAdhanButton();
 updateNextPrayer();
 loadPrayerByCity(currentCity);
