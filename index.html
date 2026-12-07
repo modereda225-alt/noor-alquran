@@ -710,6 +710,7 @@ async function syncNativeAdhan(){
   try{
     if(adhanEnabled){
       await nativePlugin.requestNotificationPermission();
+      await nativePlugin.requestExactAlarmPermission();
     }
     await nativePlugin.scheduleDaily({
       enabled:adhanEnabled,
