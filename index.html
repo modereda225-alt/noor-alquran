@@ -11,7 +11,7 @@
 <style>
 :root{--bg:#081b15;--panel:#102a21;--panel2:#16382b;--gold:#d8b66a;--text:#f5f1e7;--muted:#b8c7bd;--line:#29483a}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top,#173c2d 0%,var(--bg) 55%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh;padding-bottom:115px}
+body{margin:0;background:radial-gradient(circle at top,#173c2d 0%,var(--bg) 55%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh;padding-bottom:calc(115px + var(--ad-banner-height,0px))}
 header{padding:22px 16px 14px;text-align:center;border-bottom:1px solid var(--line)}
 .mark,.splash-symbol{width:58px;height:58px;margin:0 auto 10px;border:1.5px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:26px}
 h1{margin:0;font-size:24px;color:var(--gold)}
@@ -44,7 +44,7 @@ h2,h3{color:var(--gold);margin:0 0 8px}
 .prayer-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
 .prayer-row strong{color:var(--gold)}
 .remaining{font-size:28px;font-weight:800;color:var(--gold);margin:12px 0;text-align:center}
-.player{position:fixed;bottom:0;left:0;right:0;background:rgba(11,27,22,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:20}
+.player{position:fixed;bottom:var(--ad-banner-height,0px);left:0;right:0;background:rgba(11,27,22,.97);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));z-index:20}
 .player-inner{max-width:720px;margin:auto}
 .now{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
 .now b{color:var(--gold)}
@@ -780,5 +780,6 @@ setInterval(()=>{
 },1000);
 
 </script>
+<script type="module" src="./admob.js"></script>
 </body>
 </html>
