@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -344,15 +343,54 @@ document.querySelectorAll(".tab").forEach(tab=>{
  });
 });
 
-/* المقدمة */
+/* المقدمة الصوتية شرط للدخول */
+let introStarted=false;
+let introFinished=false;
+
 $("enterBtn").addEventListener("click",async()=>{
+ if(introStarted||introFinished)return;
+
  const intro=$("introAudio");
- $("introStatus").textContent="جاري تشغيل المقدمة...";
- try{await intro.play();}
- catch(e){$("introStatus").textContent="يمكنك الدخول للتطبيق";}
- setTimeout(()=>$("splash").classList.add("hide"),1200);
+ const button=$("enterBtn");
+ const status=$("introStatus");
+
+ introStarted=true;
+ button.disabled=true;
+ button.textContent="استمع للمقدمة...";
+ status.textContent="يجب الاستماع للمقدمة كاملة للدخول إلى التطبيق.";
+
+ try{
+  intro.currentTime=0;
+  await intro.play();
+ }catch(error){
+  introStarted=false;
+  button.disabled=false;
+  button.textContent="إعادة تشغيل المقدمة";
+  status.textContent="تعذر تشغيل المقدمة. تأكد من وجود ملف azan_first_15_seconds.mp3 وحاول مرة أخرى.";
+ }
 });
-$("introAudio").addEventListener("ended",()=>$("splash").classList.add("hide"));
+
+$("introAudio").addEventListener("ended",()=>{
+ if(!introStarted||introFinished)return;
+
+ introFinished=true;
+ $("introStatus").textContent="أهلاً بك في نور القرآن";
+ $("enterBtn").textContent="تم الاستماع ✓";
+ $("splash").classList.add("hide");
+
+ setTimeout(()=>{
+  $("splash").style.display="none";
+ },500);
+});
+
+$("introAudio").addEventListener("error",()=>{
+ if(introFinished)return;
+
+ introStarted=false;
+ $("enterBtn").disabled=false;
+ $("enterBtn").textContent="إعادة تشغيل المقدمة";
+ $("introStatus").textContent="ملف المقدمة غير موجود أو لا يمكن تشغيله. تأكد من رفع الملف بجوار index.html.";
+});
 
 /* القراء - MP3Quran API */
 const RECITER_API="https://api.mp3quran.net/v4";
@@ -432,21 +470,4 @@ reciterSelect.addEventListener("change",async()=>{
 
 recitationSelect.addEventListener("change",async()=>{
  const code=recitationSelect.value;selectedRecitation=null;
- if(!code)return;
- try{
-  $("reciterStatus").textContent="جاري تجهيز بيانات الرواية...";
-  const result=await apiGet(RECITER_API+"/recitations/"+code);
-  selectedRecitation=result.data;
-  $("reciterStatus").textContent="تم اختيار الرواية. اختر السورة واضغط تشغيل.";
- }catch(e){$("reciterStatus").textContent="تعذر تحميل بيانات الرواية.";}
-});
-
-$("playReciterBtn").addEventListener("click",async()=>{
- if(!reciterSelect.value){$("reciterStatus").textContent="اختر القارئ أولاً.";return;}
- if(!recitationSelect.value){$("reciterStatus").textContent="اختر الرواية أولاً.";return;}
- if(!selectedRecitation){$("reciterStatus").textContent="انتظر تحميل بيانات الرواية.";return;}
- const surah=Number(reciterSurahSelect.value);
- const reciterName=reciterSelect.options[reciterSelect.selectedIndex].text;
- const coverage=selectedRecitation.coverage?.surahs;
- if(Array.isArray(coverage)&&!coverage.includes(surah)){
-  $("rec
+ i
