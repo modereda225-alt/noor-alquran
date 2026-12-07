@@ -6,10 +6,7 @@ import {
   BannerAdSize
 } from "@capacitor-community/admob";
 
-const TEST_BANNER_ID = "ca-app-pub-3940256099942544/6300978111";
-// Production unit created in AdMob; enable after the test banner is verified:
-// ca-app-pub-9613864768280934/4250817647
-
+const BANNER_ID = "ca-app-pub-9613864768280934/4250817647";
 const AUDIO_IDS = ["audioPlayer", "adhanAudio", "introAudio"];
 
 let sdkReady = false;
@@ -87,7 +84,6 @@ async function initializeAds() {
         console.warn("AdMob consent check skipped:", consentError);
       }
 
-      // Proceed even if status is UNKNOWN/REQUIRED during test builds so banner delivery can be verified
       if (
         consent &&
         consent.status &&
@@ -143,11 +139,11 @@ async function updateBannerVisibility() {
 
   try {
     await AdMob.showBanner({
-      adId: TEST_BANNER_ID,
+      adId: BANNER_ID,
       adSize: BannerAdSize.ADAPTIVE_BANNER,
       position: BannerAdPosition.BOTTOM_CENTER,
       margin: 0,
-      isTesting: true
+      isTesting: false
     });
     bannerVisible = true;
 
