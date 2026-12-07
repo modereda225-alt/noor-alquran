@@ -44,6 +44,12 @@ const components = `
             </intent-filter>
         </receiver>`;
 if (!xml.includes("AdhanPlaybackService")) xml = xml.replace("</application>", components + "\n    </application>");
+
+const admobApplicationId = '<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-9613864768280934~3488400318" />';
+if (!xml.includes('com.google.android.gms.ads.APPLICATION_ID')) {
+  xml = xml.replace('</application>', '        ' + admobApplicationId + '\\n    </application>');
+}
+
 await writeFile(manifestPath, xml);
 
 /* Generate the Quran-themed launcher icon for Android densities. */
