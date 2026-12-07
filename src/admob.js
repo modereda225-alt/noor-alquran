@@ -26,23 +26,29 @@ async function initializeAds() {
 
   sdkPromise = (async () => {
     try {
-      await AdMob.initialize();
+      // Follow UMP's required order: request consent, show any required
+      // form, then initialize the Mobile Ads SDK only when requests are allowed.
       let consent = await AdMob.requestConsentInfo();
 
       if (consent.isConsentFormAvailable && consent.status === AdmobConsentStatus.REQUIRED) {
-        await AdMob.showConsentForm();
-        consent = await AdMob.requestConsentInfo();
+        consent = await AdMob.showConsentForm();
       }
 
-      // UMP's canRequestAds is the authoritative gate. UNKNOWN alone does
-      // not mean ads are blocked; the SDK may still permit a request.
-      if (consent.canRequestAds === false) {
-        console.info("AdMob: consent does not currently allow ad requests.");
+      if (!consent || consent.canRequestAds !== true) {
+        console.info("AdMob: consent does not currently allow ad requests.", consent);
         return false;
       }
 
+      await AdMob.initialize();
+
       await AdMob.addListener("bannerAdSizeChanged", size => {
         if (size && size.height) setBannerHeight(size.height);
+      });
+      await AdMob.addListener("bannerAdLoaded", () => {
+        console.info("AdMob: test banner loaded.");
+      });
+      await AdMob.addListener("bannerAdFailedToLoad", error => {
+        console.warn("AdMob: banner failed to load:", error);
       });
 
       sdkReady = true;
