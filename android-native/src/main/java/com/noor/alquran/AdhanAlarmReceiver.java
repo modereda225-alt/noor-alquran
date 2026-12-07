@@ -30,9 +30,13 @@ public class AdhanAlarmReceiver extends BroadcastReceiver {
 
     public static void cancel(Context context) {
         AlarmManager manager = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-        PendingIntent pi = pendingIntent(context, null, null);
-        manager.cancel(pi);
-        pi.cancel();
+        Intent alarm = new Intent(context, AdhanAlarmReceiver.class);
+        PendingIntent pi = PendingIntent.getBroadcast(context, REQUEST_CODE, alarm,
+            PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE);
+        if (pi != null) {
+            manager.cancel(pi);
+            pi.cancel();
+        }
     }
 
     public static void scheduleNext(Context context) {
