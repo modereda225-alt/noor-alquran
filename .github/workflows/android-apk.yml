@@ -19,7 +19,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Setup Java
         uses: actions/setup-java@v4
         with:
@@ -33,6 +32,8 @@ jobs:
         run: npx cap add android
       - name: Sync Android project
         run: npx cap sync android
+      - name: Install native Android adhan service
+        run: node scripts/prepare-android.mjs
       - name: Build debug APK
         working-directory: android
         run: |
