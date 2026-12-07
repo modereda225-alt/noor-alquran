@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - android-apk-build-20261207
+      - android-apk-build-20261207\n      - admob-banner-adhkar-20261207
 
 permissions:
   contents: read
