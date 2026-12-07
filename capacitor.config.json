@@ -1,0 +1,9 @@
+{
+  "appId": "com.noor.alquran",
+  "appName": "نور القرآن",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": false
+  }
+}
