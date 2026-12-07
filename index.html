@@ -704,8 +704,44 @@ async function playAdhan(key){
   }
 }
 
+async function syncNativeAdhan(){
+  const nativePlugin=window.Capacitor?.Plugins?.AdhanScheduler;
+  if(!nativePlugin||!prayerData)return false;
+  try{
+    if(adhanEnabled){
+      await nativePlugin.requestNotificationPermission();
+    }
+    await nativePlugin.scheduleDaily({
+      enabled:adhanEnabled,
+      prayers:{
+        Fajr:String(prayerData.Fajr||"").split(" ")[0],
+        Dhuhr:String(prayerData.Dhuhr||"").split(" ")[0],
+        Asr:String(prayerData.Asr||"").split(" ")[0],
+        Maghrib:String(prayerData.Maghrib||"").split(" ")[0],
+        Isha:String(prayerData.Isha||"").split(" ")[0]
+      },
+      fajrAsset:"azan_fajr.mp3",
+      otherAsset:"azan_nasr_eldin_tobar_trimmed.mp3"
+    });
+    if(adhanEnabled){
+      $("adhanStatus").textContent="الأذان التلقائي مفعّل بخدمة أندرويد حتى مع قفل الشاشة.";
+    }else{
+      $("adhanStatus").textContent="الأذان التلقائي متوقف.";
+    }
+    return true;
+  }catch(error){
+    $("adhanStatus").textContent="تعذر تفعيل خدمة الأذان. افتح التطبيق وراجع أذونات الإشعارات والمنبهات.";
+    return false;
+  }
+}
+
 function scheduleNextPrayer(){
   clearTimeout(prayerTimer);
+
+  if(window.Capacitor?.Plugins?.AdhanScheduler){
+    syncNativeAdhan();
+    return;
+  }
 
   if(!prayerData||!adhanEnabled)return;
 
