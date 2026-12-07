@@ -45,4 +45,19 @@ const components = `
         </receiver>`;
 if (!xml.includes("AdhanPlaybackService")) xml = xml.replace("</application>", components + "\n    </application>");
 await writeFile(manifestPath, xml);
-console.log("Native Android adhan service installed.");
+
+/* Generate the Quran-themed launcher icon for Android densities. */
+const sharp = (await import("sharp")).default;
+const iconSvg = await readFile("assets/icon.svg");
+const iconTargets = [
+  ["mipmap-mdpi",48],["mipmap-hdpi",72],["mipmap-xhdpi",96],
+  ["mipmap-xxhdpi",144],["mipmap-xxxhdpi",192]
+];
+for (const [folder,size] of iconTargets) {
+  const dir = "android/app/src/main/res/" + folder;
+  await mkdir(dir, { recursive: true });
+  const png = await sharp(iconSvg).resize(size,size).png().toBuffer();
+  await writeFile(dir + "/ic_launcher.png", png);
+  await writeFile(dir + "/ic_launcher_round.png", png);
+}
+console.log("Native Android Quran launcher icons and adhan service installed.");
