@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -38,7 +39,6 @@ h2,h3{color:var(--gold);margin:0 0 8px}
 .surah b,.surah small{display:block}
 .surah small{font-size:11px;color:var(--muted)}
 .btn.secondary{background:var(--panel2);color:var(--text);border-color:var(--line)}
-.btn.small{padding:7px 11px;font-size:12px;border-radius:9px}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
 .prayer-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -56,8 +56,6 @@ audio{width:100%;height:38px}
 .splash h1{font-size:32px}
 .splash p{line-height:1.9;color:#e4d8be}
 .reciter-note{background:#0c2119;border:1px solid var(--line);border-radius:11px;padding:11px;line-height:1.8;margin-top:8px}
-.dua-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-.dua-tag{font-size:12px;color:var(--gold);background:#16382b;border:1px solid var(--line);padding:3px 10px;border-radius:999px}
 button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:390px){.surah-list{grid-template-columns:1fr}.tab{font-size:11px;padding:9px 2px}}
 </style>
@@ -69,8 +67,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="splash-box">
 <div class="splash-symbol">۞</div>
 <h1>نور القرآن</h1>
-<p>صدقة جارية على روح شهداء الوراق
-نسأل الله أن يتغمدهم بواسع رحمته ويسكنهم فسيح جناته<br>نسأل الله أن يجعل القرآن نوراً لقلوبنا</p>
+<p>القرآن الكريم بصوت الشيخ سيد سعيد<br>نسأل الله أن يجعل القرآن نوراً لقلوبنا</p>
 <button class="btn" id="enterBtn" style="width:100%;font-size:16px;padding:14px">دخول التطبيق</button>
 <p id="introStatus" class="status">اضغط دخول التطبيق للاستماع إلى المقدمة</p>
 </div>
@@ -82,7 +79,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <header>
 <div class="mark">۞</div>
 <h1>نور القرآن</h1>
-<p>القرآن الكريم • القراء • الأذكار • مواقيت الصلاة • الأدعية</p>
+<p>القرآن الكريم • القراء • الأذكار • مواقيت الصلاة</p>
 </header>
 
 <main>
@@ -96,7 +93,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <button class="tab" data-tab="reciters">القراء</button>
 <button class="tab" data-tab="azkar">الأذكار</button>
 <button class="tab" data-tab="prayer">الصلاة</button>
-<button class="tab" data-tab="duas">الأدعية</button>
+<button class="tab" data-tab="admin">الإدارة</button>
 </nav>
 
 <section class="active" id="quran">
@@ -109,7 +106,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="surah-list" id="surahs"></div>
 </section>
 
-<!-- قسم القراء -->
+<!-- قسم القراء الجديد -->
 <section id="reciters">
 <div class="hero">
 <h2>القراء والتلاوات</h2>
@@ -195,24 +192,28 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </div>
 </section>
 
-<!-- قسم الأدعية -->
-<section id="duas">
-<div class="hero">
-<h2>أدعية مختارة ومأثورة</h2>
-<p>باقة من الأدعية الجامعة للخير والسكينة والفرج والرحمة، مع إمكانية نسخ أي دعاء بسهولة.</p>
-</div>
-
+<section id="admin">
 <div class="card">
-<div class="btnrow" id="duaFilters">
-<button class="btn" data-cat="all">الكل</button>
-<button class="btn secondary" data-cat="general">أدعية عامة</button>
-<button class="btn secondary" data-cat="mercy">الرحمة والمغفرة</button>
-<button class="btn secondary" data-cat="relief">الرزق والفرج</button>
+<h3>لوحة ربط وإدارة الملفات الصوتية</h3>
+<p class="status">ارفع ملف MP3 داخل مستودع GitHub أولاً، ثم اكتب اسمه هنا. الربط يُحفظ على هذا المتصفح.</p>
+<div class="field">
+<label for="surahSelect">اختر السورة</label>
+<select id="surahSelect"></select>
 </div>
-<div id="duaStatus" class="status"></div>
+<div class="field">
+<label for="reciterInput">اسم القارئ</label>
+<input id="reciterInput" value="الشيخ سيد سعيد">
 </div>
-
-<div id="duasList"></div>
+<div class="field">
+<label for="filePathInput">اسم أو مسار ملف MP3</label>
+<input id="filePathInput" placeholder="مثال: 006.mp3">
+</div>
+<div class="btnrow">
+<button class="btn" id="saveAudioBtn">حفظ وربط السورة</button>
+<button class="btn secondary" id="clearAudioBtn">إزالة ربط السورة</button>
+</div>
+<div id="adminMsg" class="status"></div>
+</div>
 </section>
 </main>
 
@@ -243,8 +244,27 @@ function getAudioMap(){
   }
 }
 
+function setAudioMap(m){
+  localStorage.setItem("noor_audio_map",JSON.stringify(m));
+}
+
 let activeIndex=null;
 const audioEl=$("audioPlayer");
+
+SURAHS.forEach((name,i)=>{
+  const o=document.createElement("option");
+  o.value=i+1;
+  o.textContent=(i+1)+". "+name;
+  $("surahSelect").appendChild(o);
+});
+
+function syncAdminFields(){
+  const n=Number($("surahSelect").value),v=getAudioMap()[n];
+  $("filePathInput").value=v?v.path:"";
+  $("reciterInput").value=v?.reciter||"الشيخ سيد سعيد";
+}
+
+$("surahSelect").addEventListener("change",syncAdminFields);
 
 function renderSurahs(filter=""){
   const map=getAudioMap(),el=$("surahs");
@@ -275,7 +295,7 @@ function playSurah(n){
   if(!entry?.path){
     audioEl.removeAttribute("src");
     audioEl.load();
-    $("status").textContent=`سورة ${name} غير مربوطة بملف MP3 بعد.`;
+    $("status").textContent=`سورة ${name} غير مربوطة بملف MP3 بعد. اربطها من الإدارة.`;
     return;
   }
 
@@ -287,6 +307,31 @@ function playSurah(n){
 }
 
 $("search").addEventListener("input",e=>renderSurahs(e.target.value.trim()));
+
+$("saveAudioBtn").addEventListener("click",()=>{
+  const n=Number($("surahSelect").value);
+  const path=$("filePathInput").value.trim().replace(/^\/+/,"");
+
+  if(!path){
+    $("adminMsg").textContent="اكتب اسم ملف MP3 أولاً.";
+    return;
+  }
+
+  const map=getAudioMap();
+  map[n]={path,reciter:$("reciterInput").value.trim()||"الشيخ سيد سعيد"};
+  setAudioMap(map);
+  $("adminMsg").textContent="تم ربط سورة "+SURAHS[n-1]+" بالملف "+path;
+  renderSurahs($("search").value.trim());
+});
+
+$("clearAudioBtn").addEventListener("click",()=>{
+  const n=Number($("surahSelect").value),map=getAudioMap();
+  delete map[n];
+  setAudioMap(map);
+  syncAdminFields();
+  $("adminMsg").textContent="تمت إزالة الربط الصوتي.";
+  renderSurahs($("search").value.trim());
+});
 
 /* التنقل بين الأقسام */
 document.querySelectorAll(".tab").forEach(tab=>{
@@ -542,86 +587,6 @@ $("morningBtn").addEventListener("click",()=>showAzkar(MORNING));
 $("eveningBtn").addEventListener("click",()=>showAzkar(EVENING));
 showAzkar(MORNING);
 
-/* الأدعية */
-const DUAS=[
-  {
-    cat:"general",
-    tag:"أدعية عامة",
-    title:"دعاء الهداية والسكينة",
-    text:"اللهم اهدني فيمن هديت، وعافني فيمن عافيت، وتولني فيمن توليت، وبارك لي فيما أعطيت، وقني شر ما قضيت، إنك تقضي ولا يُقضى عليك."
-  },
-  {
-    cat:"general",
-    tag:"أدعية عامة",
-    title:"دعاء صلاح القلب والعمل",
-    text:"ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار، اللهم أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنياي التي فيها معاشي."
-  },
-  {
-    cat:"mercy",
-    tag:"الرحمة والمغفرة",
-    title:"دعاء الرحمة والمغفرة",
-    text:"اللهم اغفر لنا وارحمنا وعافنا واعفُ عنا، واغفر لوالدينا وللمؤمنين والمؤمنات الأحياء منهم والأموات، واجعل قبورهم روضة من رياض الجنة."
-  },
-  {
-    cat:"mercy",
-    tag:"الرحمة والمغفرة",
-    title:"دعاء الاستغفار والتوبة",
-    text:"أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه، اللهم إني ظلمت نفسي ظلماً كثيراً ولا يغفر الذنوب إلا أنت فاغفر لي مغفرة من عندك وارحمني."
-  },
-  {
-    cat:"relief",
-    tag:"الرزق والفرج",
-    title:"دعاء تفريج الكرب",
-    text:"لا إله إلا أنت سبحانك إني كنت من الظالمين، اللهم فرّج همّنا، ونفّس كربنا، واقضِ عنا الدين، ويسّر أمورنا واشرح صدورنا."
-  },
-  {
-    cat:"relief",
-    tag:"الرزق والفرج",
-    title:"دعاء الرزق والبركة",
-    text:"اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمن سواك، اللهم ارزقنا رزقاً واسعاً طيباً مباركاً فيه."
-  }
-];
-
-function renderDuas(cat="all"){
-  const list=cat==="all"?DUAS:DUAS.filter(d=>d.cat===cat);
-  $("duasList").innerHTML=list.map(d=>`
-    <div class="card">
-      <div class="dua-meta">
-        <h3>${d.title}</h3>
-        <span class="dua-tag">${d.tag}</span>
-      </div>
-      <p>${d.text}</p>
-      <div class="btnrow">
-        <button class="btn secondary small copy-dua-btn" data-text="${d.text.replace(/"/g,"&quot;")}">نسخ الدعاء</button>
-      </div>
-    </div>
-  `).join("");
-
-  $("duaStatus").textContent=`عدد الأدعية المعروضة: ${list.length}`;
-
-  document.querySelectorAll(".copy-dua-btn").forEach(btn=>{
-    btn.addEventListener("click",async()=>{
-      const txt=btn.dataset.text||"";
-      try{
-        await navigator.clipboard.writeText(txt);
-        $("duaStatus").textContent="تم نسخ الدعاء إلى الحافظة.";
-      }catch(e){
-        $("duaStatus").textContent="تعذر النسخ التلقائي، يمكنك تحديد النص ونسخه مباشرة.";
-      }
-    });
-  });
-}
-
-document.querySelectorAll("#duaFilters button").forEach(btn=>{
-  btn.addEventListener("click",()=>{
-    document.querySelectorAll("#duaFilters button").forEach(b=>b.classList.add("secondary"));
-    btn.classList.remove("secondary");
-    renderDuas(btn.dataset.cat);
-  });
-});
-
-renderDuas("all");
-
 /* السبحة */
 let count=Number(localStorage.getItem("noor_tasbih")||"0");
 $("count").textContent=count;
@@ -857,6 +822,7 @@ $("enterBtn").addEventListener("click",async()=>{
 });
 
 /* تشغيل الإعدادات الأولية */
+syncAdminFields();
 renderSurahs();
 updateAdhanButton();
 updateNextPrayer();
