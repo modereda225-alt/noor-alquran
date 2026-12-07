@@ -34,12 +34,69 @@ jobs:
         run: npx cap sync android
       - name: Install native Android adhan service
         run: node scripts/prepare-android.mjs
-      - name: Build debug APK
+      - name: Configure release signing
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > android/noor-quran-release.jks
+          test -s android/noor-quran-release.jks
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const path = 'android/app/build.gradle';
+          let gradle = readFileSync(path, 'utf8');
+          if (!gradle.includes('signingConfigs')) {
+            const signing = `
+              signingConfigs {
+                  release {
+                      storeFile file(System.getenv('ANDROID_KEYSTORE_FILE'))
+                      storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                      keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                      keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                  }
+              }
+            `;
+            const start = gradle.indexOf('android {');
+            if (start < 0) throw new Error('android { block not found in app/build.gradle');
+            const open = gradle.indexOf('{', start);
+            let depth = 0, close = -1;
+            for (let i = open; i < gradle.length; i++) {
+              if (gradle[i] === '{') depth++;
+              if (gradle[i] === '}' && --depth === 0) { close = i; break; }
+            }
+            if (close < 0) throw new Error('Could not find end of android block');
+            gradle = gradle.slice(0, close) + signing + '\\n' + gradle.slice(close);
+            writeFileSync(path, gradle);
+          }
+          NODE
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ github.workspace }}/android/noor-quran-release.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      - name: Build signed release APK
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
-      - name: Upload APK
+          ./gradlew assembleRelease
+      - name: Upload signed release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Noor-AlQuran-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew assembleDebug
+      - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
           name: Noor-AlQuran-debug-apk
