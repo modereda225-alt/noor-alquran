@@ -39,7 +39,7 @@ async function initializeAds() {
       }
 
       await AdMob.addListener("bannerAdSizeChanged", size => {
-        if (bannerVisible && size && size.height) setBannerHeight(size.height);
+        if (size && size.height) setBannerHeight(size.height);
       });
 
       sdkReady = true;
@@ -84,6 +84,8 @@ async function updateBannerVisibility() {
   if (bannerVisible) return;
   const ready = await initializeAds();
   if (!ready) return;
+  const stillShouldShow = document.querySelector('.tab.active')?.dataset.tab === 'azkar' && !isAudioPlaying();
+  if (!stillShouldShow) return;
 
   try {
     await AdMob.showBanner({
@@ -94,6 +96,11 @@ async function updateBannerVisibility() {
       isTesting: true
     });
     bannerVisible = true;
+    if (document.querySelector('.tab.active')?.dataset.tab !== 'azkar' || isAudioPlaying()) {
+      await AdMob.hideBanner();
+      bannerVisible = false;
+      setBannerHeight(0);
+    }
   } catch (error) {
     bannerVisible = false;
     setBannerHeight(0);
