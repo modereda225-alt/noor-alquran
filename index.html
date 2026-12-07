@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
@@ -39,6 +38,7 @@ h2,h3{color:var(--gold);margin:0 0 8px}
 .surah b,.surah small{display:block}
 .surah small{font-size:11px;color:var(--muted)}
 .btn.secondary{background:var(--panel2);color:var(--text);border-color:var(--line)}
+.btn.small{padding:7px 11px;font-size:12px;border-radius:9px}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
 .field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
 .prayer-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line)}
@@ -56,6 +56,8 @@ audio{width:100%;height:38px}
 .splash h1{font-size:32px}
 .splash p{line-height:1.9;color:#e4d8be}
 .reciter-note{background:#0c2119;border:1px solid var(--line);border-radius:11px;padding:11px;line-height:1.8;margin-top:8px}
+.dua-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.dua-tag{font-size:12px;color:var(--gold);background:#16382b;border:1px solid var(--line);padding:3px 10px;border-radius:999px}
 button:disabled{opacity:.5;cursor:not-allowed}
 @media(max-width:390px){.surah-list{grid-template-columns:1fr}.tab{font-size:11px;padding:9px 2px}}
 </style>
@@ -80,7 +82,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <header>
 <div class="mark">۞</div>
 <h1>نور القرآن</h1>
-<p>القرآن الكريم • القراء • الأذكار • مواقيت الصلاة</p>
+<p>القرآن الكريم • القراء • الأذكار • مواقيت الصلاة • الأدعية</p>
 </header>
 
 <main>
@@ -94,7 +96,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <button class="tab" data-tab="reciters">القراء</button>
 <button class="tab" data-tab="azkar">الأذكار</button>
 <button class="tab" data-tab="prayer">الصلاة</button>
-<button class="tab" data-tab="admin">الإدارة</button>
+<button class="tab" data-tab="duas">الأدعية</button>
 </nav>
 
 <section class="active" id="quran">
@@ -107,7 +109,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <div class="surah-list" id="surahs"></div>
 </section>
 
-<!-- قسم القراء الجديد -->
+<!-- قسم القراء -->
 <section id="reciters">
 <div class="hero">
 <h2>القراء والتلاوات</h2>
@@ -193,28 +195,24 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </div>
 </section>
 
-<section id="admin">
+<!-- قسم الأدعية -->
+<section id="duas">
+<div class="hero">
+<h2>أدعية مختارة ومأثورة</h2>
+<p>باقة من الأدعية الجامعة للخير والسكينة والفرج والرحمة، مع إمكانية نسخ أي دعاء بسهولة.</p>
+</div>
+
 <div class="card">
-<h3>لوحة ربط وإدارة الملفات الصوتية</h3>
-<p class="status">ارفع ملف MP3 داخل مستودع GitHub أولاً، ثم اكتب اسمه هنا. الربط يُحفظ على هذا المتصفح.</p>
-<div class="field">
-<label for="surahSelect">اختر السورة</label>
-<select id="surahSelect"></select>
+<div class="btnrow" id="duaFilters">
+<button class="btn" data-cat="all">الكل</button>
+<button class="btn secondary" data-cat="general">أدعية عامة</button>
+<button class="btn secondary" data-cat="mercy">الرحمة والمغفرة</button>
+<button class="btn secondary" data-cat="relief">الرزق والفرج</button>
 </div>
-<div class="field">
-<label for="reciterInput">اسم القارئ</label>
-<input id="reciterInput" value="الشيخ سيد سعيد">
+<div id="duaStatus" class="status"></div>
 </div>
-<div class="field">
-<label for="filePathInput">اسم أو مسار ملف MP3</label>
-<input id="filePathInput" placeholder="مثال: 006.mp3">
-</div>
-<div class="btnrow">
-<button class="btn" id="saveAudioBtn">حفظ وربط السورة</button>
-<button class="btn secondary" id="clearAudioBtn">إزالة ربط السورة</button>
-</div>
-<div id="adminMsg" class="status"></div>
-</div>
+
+<div id="duasList"></div>
 </section>
 </main>
 
@@ -245,27 +243,8 @@ function getAudioMap(){
   }
 }
 
-function setAudioMap(m){
-  localStorage.setItem("noor_audio_map",JSON.stringify(m));
-}
-
 let activeIndex=null;
 const audioEl=$("audioPlayer");
-
-SURAHS.forEach((name,i)=>{
-  const o=document.createElement("option");
-  o.value=i+1;
-  o.textContent=(i+1)+". "+name;
-  $("surahSelect").appendChild(o);
-});
-
-function syncAdminFields(){
-  const n=Number($("surahSelect").value),v=getAudioMap()[n];
-  $("filePathInput").value=v?v.path:"";
-  $("reciterInput").value=v?.reciter||"الشيخ سيد سعيد";
-}
-
-$("surahSelect").addEventListener("change",syncAdminFields);
 
 function renderSurahs(filter=""){
   const map=getAudioMap(),el=$("surahs");
@@ -296,7 +275,7 @@ function playSurah(n){
   if(!entry?.path){
     audioEl.removeAttribute("src");
     audioEl.load();
-    $("status").textContent=`سورة ${name} غير مربوطة بملف MP3 بعد. اربطها من الإدارة.`;
+    $("status").textContent=`سورة ${name} غير مربوطة بملف MP3 بعد.`;
     return;
   }
 
@@ -308,31 +287,6 @@ function playSurah(n){
 }
 
 $("search").addEventListener("input",e=>renderSurahs(e.target.value.trim()));
-
-$("saveAudioBtn").addEventListener("click",()=>{
-  const n=Number($("surahSelect").value);
-  const path=$("filePathInput").value.trim().replace(/^\/+/,"");
-
-  if(!path){
-    $("adminMsg").textContent="اكتب اسم ملف MP3 أولاً.";
-    return;
-  }
-
-  const map=getAudioMap();
-  map[n]={path,reciter:$("reciterInput").value.trim()||"الشيخ سيد سعيد"};
-  setAudioMap(map);
-  $("adminMsg").textContent="تم ربط سورة "+SURAHS[n-1]+" بالملف "+path;
-  renderSurahs($("search").value.trim());
-});
-
-$("clearAudioBtn").addEventListener("click",()=>{
-  const n=Number($("surahSelect").value),map=getAudioMap();
-  delete map[n];
-  setAudioMap(map);
-  syncAdminFields();
-  $("adminMsg").textContent="تمت إزالة الربط الصوتي.";
-  renderSurahs($("search").value.trim());
-});
 
 /* التنقل بين الأقسام */
 document.querySelectorAll(".tab").forEach(tab=>{
@@ -588,255 +542,16 @@ $("morningBtn").addEventListener("click",()=>showAzkar(MORNING));
 $("eveningBtn").addEventListener("click",()=>showAzkar(EVENING));
 showAzkar(MORNING);
 
-/* السبحة */
-let count=Number(localStorage.getItem("noor_tasbih")||"0");
-$("count").textContent=count;
-
-$("incBtn").addEventListener("click",()=>{
-  count++;
-  localStorage.setItem("noor_tasbih",String(count));
-  $("count").textContent=count;
-});
-
-$("resetBtn").addEventListener("click",()=>{
-  count=0;
-  localStorage.setItem("noor_tasbih","0");
-  $("count").textContent=count;
-});
-
-/* الساعة والتاريخ */
-function tick(){
-  const n=new Date();
-  $("time").textContent=n.toLocaleTimeString("ar-EG");
-  $("date").textContent=n.toLocaleDateString("ar-EG",{
-    weekday:"long",day:"numeric",month:"long",year:"numeric"
-  });
-}
-
-tick();
-setInterval(tick,1000);
-
-/* مواقيت الصلاة */
-const PRAYER_NAMES={
-  Fajr:"الفجر",
-  Dhuhr:"الظهر",
-  Asr:"العصر",
-  Maghrib:"المغرب",
-  Isha:"العشاء"
-};
-
-let currentCity=localStorage.getItem("noor_city")||"Menouf";
-let prayerData=null;
-let adhanEnabled=localStorage.getItem("noor_adhan_enabled")==="true";
-let prayerTimer=null;
-let lastLoadedDate=new Date().toDateString();
-
-$("city").textContent=currentCity;
-const adhanAudio=$("adhanAudio");
-
-function prayerDate(v,day=0){
-  const p=String(v||"").split(" ")[0].split(":").map(Number);
-  if(p.length<2||p.some(Number.isNaN))return new Date(NaN);
-  const d=new Date();
-  d.setDate(d.getDate()+day);
-  d.setHours(p[0],p[1],0,0);
-  return d;
-}
-
-function nextPrayer(){
-  if(!prayerData)return null;
-  const now=new Date();
-
-  for(const [key,name] of Object.entries(PRAYER_NAMES)){
-    const d=prayerDate(prayerData[key]);
-    if(d>now)return {key,name,date:d};
-  }
-
-  const [key,name]=Object.entries(PRAYER_NAMES)[0];
-  return {key,name,date:prayerDate(prayerData[key],1)};
-}
-
-function updateAdhanButton(){
-  $("toggleAdhanBtn").textContent=
-    adhanEnabled?"إيقاف الأذان التلقائي":"تفعيل الأذان التلقائي";
-
-  $("adhanStatus").textContent=
-    adhanEnabled
-    ?"الأذان التلقائي مفعّل أثناء فتح التطبيق."
-    :"الأذان التلقائي متوقف.";
-}
-
-function updateNextPrayer(){
-  const p=nextPrayer();
-
-  if(!p){
-    $("nextPrayer").textContent="جارٍ تحميل المواقيت";
-    $("remainingTime").textContent="--:--:--";
-    return;
-  }
-
-  $("nextPrayer").textContent="الصلاة القادمة: "+p.name;
-  let s=Math.max(0,Math.floor((p.date-Date.now())/1000));
-
-  $("remainingTime").textContent=[
-    Math.floor(s/3600),
-    Math.floor(s%3600/60),
-    s%60
-  ].map(x=>String(x).padStart(2,"0")).join(":");
-}
-
-async function playAdhan(key){
-  const file=key==="Fajr"
-    ?"./azan_fajr.mp3"
-    :"./azan_nasr_eldin_tobar_trimmed.mp3";
-
-  try{
-    adhanAudio.pause();
-    adhanAudio.src=file;
-    adhanAudio.load();
-    adhanAudio.currentTime=0;
-    await adhanAudio.play();
-
-    $("adhanStatus").textContent="يعمل الآن أذان "+PRAYER_NAMES[key];
-    return true;
-  }catch(e){
-    $("adhanStatus").textContent="تعذر تشغيل الأذان. تحقق من الإنترنت واسم الملف.";
-    return false;
-  }
-}
-
-function scheduleNextPrayer(){
-  clearTimeout(prayerTimer);
-
-  if(!prayerData||!adhanEnabled)return;
-
-  const p=nextPrayer();
-  if(!p)return;
-
-  const delay=p.date-Date.now();
-  if(delay<0)return;
-
-  prayerTimer=setTimeout(async()=>{
-    await playAdhan(p.key);
-    loadPrayerByCity(currentCity);
-  },delay);
-}
-
-function renderPrayerTimes(t){
-  prayerData=t;
-
-  $("prayers").innerHTML=
-    Object.entries(PRAYER_NAMES).map(([k,n])=>
-      `<div class="prayer-row"><span>${n}</span><strong>${String(t[k]||"--").split(" ")[0]}</strong></div>`
-    ).join("")+
-    `<div class="prayer-row"><span>الشروق</span><strong>${String(t.Sunrise||"--").split(" ")[0]}</strong></div>`;
-
-  updateAdhanButton();
-  updateNextPrayer();
-  scheduleNextPrayer();
-}
-
-async function loadPrayerByCity(city){
-  try{
-    $("prayers").textContent="جارٍ تحميل مواقيت الصلاة...";
-
-    const r=await fetch(
-      `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Egypt&method=5`
-    );
-
-    if(!r.ok)throw Error("network");
-
-    const d=await r.json();
-    if(d.code!==200)throw Error("api");
-
-    renderPrayerTimes(d.data.timings);
-    lastLoadedDate=new Date().toDateString();
-  }catch(e){
-    $("prayers").textContent="تعذر جلب المواقيت. تحقق من الإنترنت أو غيّر المدينة.";
-  }
-}
-
-$("toggleAdhanBtn").addEventListener("click",()=>{
-  adhanEnabled=!adhanEnabled;
-  localStorage.setItem("noor_adhan_enabled",String(adhanEnabled));
-  updateAdhanButton();
-  scheduleNextPrayer();
-});
-
-$("testAdhanBtn").addEventListener("click",()=>{
-  playAdhan("Dhuhr");
-});
-
-$("cityBtn").addEventListener("click",()=>{
-  const c=prompt("اكتب اسم المدينة بالإنجليزية أو العربية:");
-
-  if(c&&c.trim()){
-    currentCity=c.trim();
-    localStorage.setItem("noor_city",currentCity);
-    $("city").textContent=currentCity;
-    loadPrayerByCity(currentCity);
-  }
-});
-
-$("locateBtn").addEventListener("click",()=>{
-  if(!navigator.geolocation){
-    $("prayers").textContent="تحديد الموقع غير مدعوم.";
-    return;
-  }
-
-  $("prayers").textContent="جارٍ تحديد الموقع...";
-
-  navigator.geolocation.getCurrentPosition(async pos=>{
-    try{
-      const u=`https://api.aladhan.com/v1/timings?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&method=5`;
-      const r=await fetch(u);
-      const d=await r.json();
-
-      if(d.code!==200)throw Error();
-
-      renderPrayerTimes(d.data.timings);
-      $("city").textContent="موقعي الحالي";
-    }catch(e){
-      $("prayers").textContent="تعذر تحديد المواقيت.";
-    }
-  },()=>{
-    $("prayers").textContent="لم يتم السماح بتحديد الموقع.";
-  });
-});
-
-/* دخول التطبيق */
-$("enterBtn").addEventListener("click",async()=>{
-  const splash=$("splash");
-  $("enterBtn").disabled=true;
-  splash.classList.add("hide");
-  setTimeout(()=>splash.remove(),500);
-
-  try{
-    const intro=$("introAudio");
-    intro.currentTime=0;
-    await intro.play();
-  }catch(e){
-    $("introStatus").textContent="مرحباً بك في نور القرآن";
-  }
-
-  loadPrayerByCity(currentCity);
-});
-
-/* تشغيل الإعدادات الأولية */
-syncAdminFields();
-renderSurahs();
-updateAdhanButton();
-updateNextPrayer();
-loadPrayerByCity(currentCity);
-
-setInterval(()=>{
-  updateNextPrayer();
-
-  if(lastLoadedDate!==new Date().toDateString()){
-    loadPrayerByCity(currentCity);
-  }
-},1000);
-
-</script>
-</body>
-</html>
+/* الأدعية */
+const DUAS=[
+  {
+    cat:"general",
+    tag:"أدعية عامة",
+    title:"دعاء الهداية والسكينة",
+    text:"اللهم اهدني فيمن هديت، وعافني فيمن عافيت، وتولني فيمن توليت، وبارك لي فيما أعطيت، وقني شر ما قضيت، إنك تقضي ولا يُقضى عليك."
+  },
+  {
+    cat:"general",
+    tag:"أدعية عامة",
+    title:"دعاء صلاح القلب والعمل",
+    text:"ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار، اللهم أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنياي
