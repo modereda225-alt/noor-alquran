@@ -5,7 +5,8 @@
   "description": "نور القرآن - تطبيق القرآن الكريم",
   "scripts": {
     "build": "node scripts/build-web.mjs",
-    "android:sync": "npx cap sync android"
+    "android:sync": "npx cap sync android",
+    "android:prepare": "node scripts/prepare-android.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
