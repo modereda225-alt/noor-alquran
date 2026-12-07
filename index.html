@@ -89,7 +89,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </div>
 
 <nav class="tabs">
-<button class="tab" data-tab="mushaf">المصحف</button>
+<button class="tab active" data-tab="mushaf">المصحف</button>
 <button class="tab" data-tab="reciters">القراء</button>
 <button class="tab" data-tab="azkar">الأذكار</button>
 <button class="tab" data-tab="prayer">الصلاة</button>
@@ -99,7 +99,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <!-- قسم القراء الجديد -->
 
-<section id="mushaf">
+<section class="active" id="mushaf">
 <div class="hero"><h2>المصحف الشريف</h2><p>القرآن الكريم كاملاً للقراءة، مع اختيار السورة والتنقل بين السور.</p></div>
 <div class="card"><div class="field"><label for="mushafSurah">اختر السورة</label><select id="mushafSurah" class="reciter-control"></select></div><div class="btnrow"><button class="btn secondary" id="prevSurah">السورة السابقة</button><button class="btn secondary" id="nextSurah">السورة التالية</button></div><div id="mushafStatus" class="status">جارٍ تجهيز المصحف...</div></div>
 <div class="card" id="mushafText" style="font-family:serif;font-size:23px;line-height:2.25;text-align:justify">اتصل بالإنترنت لتحميل نص المصحف بالرسم العثماني.</div>
