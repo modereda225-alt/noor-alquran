@@ -47,7 +47,7 @@ if (!xml.includes("AdhanPlaybackService")) xml = xml.replace("</application>", c
 
 const admobApplicationId = '<meta-data android:name="com.google.android.gms.ads.APPLICATION_ID" android:value="ca-app-pub-9613864768280934~3488400318" />';
 if (!xml.includes('com.google.android.gms.ads.APPLICATION_ID')) {
-  xml = xml.replace('</application>', '        ' + admobApplicationId + '\\n    </application>');
+  xml = xml.replace('</application>', '        ' + admobApplicationId + '\n    </application>');
 }
 
 await writeFile(manifestPath, xml);
