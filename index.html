@@ -21,7 +21,7 @@ main{max-width:720px;margin:auto;padding:14px}
 .clock{display:flex;justify-content:space-between;align-items:center}
 .clock strong{display:block;font-size:20px;color:var(--gold)}
 small,.status{color:var(--muted)}
-.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:14px}
 .tab,.btn{border:1px solid var(--gold);background:var(--gold);color:#13241d;border-radius:11px;padding:10px 8px;font-weight:700;cursor:pointer}
 .tab{background:var(--panel);color:var(--muted);border-color:var(--line);font-size:13px}
 .tab.active{background:var(--gold);color:#14251e}
@@ -79,7 +79,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <header>
 <div class="mark">۞</div>
 <h1>نور القرآن</h1>
-<p>القرآن الكريم • القراء • الأذكار • مواقيت الصلاة</p>
+<p>المصحف الشريف • القراء • الأذكار • مواقيت الصلاة • التقويم الهجري</p>
 </header>
 
 <main>
@@ -89,11 +89,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </div>
 
 <nav class="tabs">
-<button class="tab active" data-tab="quran">القرآن</button>
+<button class="tab active" data-tab="quran">السور الصوتية</button>
+<button class="tab" data-tab="mushaf">المصحف</button>
 <button class="tab" data-tab="reciters">القراء</button>
 <button class="tab" data-tab="azkar">الأذكار</button>
 <button class="tab" data-tab="prayer">الصلاة</button>
-<button class="tab" data-tab="admin">الإدارة</button>
+<button class="tab" data-tab="calendar">التقويم</button>
+
 </nav>
 
 <section class="active" id="quran">
@@ -107,6 +109,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </section>
 
 <!-- قسم القراء الجديد -->
+
+<section id="mushaf">
+<div class="hero"><h2>المصحف الشريف</h2><p>القرآن الكريم كاملاً للقراءة، مع اختيار السورة والتنقل بين السور.</p></div>
+<div class="card"><div class="field"><label for="mushafSurah">اختر السورة</label><select id="mushafSurah" class="reciter-control"></select></div><div class="btnrow"><button class="btn secondary" id="prevSurah">السورة السابقة</button><button class="btn secondary" id="nextSurah">السورة التالية</button></div><div id="mushafStatus" class="status">جارٍ تجهيز المصحف...</div></div>
+<div class="card" id="mushafText" style="font-family:serif;font-size:23px;line-height:2.25;text-align:justify">اتصل بالإنترنت لتحميل نص المصحف بالرسم العثماني.</div>
+</section>
+
 <section id="reciters">
 <div class="hero">
 <h2>القراء والتلاوات</h2>
@@ -144,6 +153,13 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <div id="reciterStatus" class="reciter-note status">يتم تحميل قائمة القراء...</div>
 </div>
+</section>
+
+
+<section id="calendar">
+<div class="hero"><h2>التقويم الهجري والمناسبات</h2><p>تابع شهور رجب وشعبان ورمضان ومواعيدها بالتاريخ الميلادي.</p></div>
+<div class="card"><h3>تاريخ اليوم الهجري</h3><div class="remaining" id="hijriToday">--</div><p class="status" id="hijriGregorian"></p><h3 style="margin-top:18px">المناسبات القادمة</h3><div id="hijriMonths" class="status">جارٍ تحميل التقويم الهجري...</div></div>
+<div class="card"><h3>فضل الأشهر المباركة</h3><p>رجب من الأشهر الحرم، وشعبان شهر تُرفع فيه الأعمال، ورمضان شهر الصيام والقيام والقرآن. نسأل الله أن يبلغنا رمضان ونحن في أحسن حال.</p></div>
 </section>
 
 <section id="azkar">
@@ -348,6 +364,19 @@ document.querySelectorAll(".tab").forEach(tab=>{
    ========================= */
 
 const RECITER_API="https://api.mp3quran.net/v4";
+
+/* المصحف الكامل بالرسم العثماني */
+const mushafSelect=$("mushafSurah");
+SURAHS.forEach((name,i)=>{const o=document.createElement("option");o.value=i+1;o.textContent=(i+1)+". "+name;mushafSelect.appendChild(o);});
+async function loadMushafSurah(number){$("mushafStatus").textContent="جارٍ تحميل سورة "+SURAHS[number-1]+"...";$("mushafText").textContent="";try{const data=await apiGet("https://api.alquran.cloud/v1/surah/"+number+"/quran-uthmani");const s=data.data;$("mushafText").innerHTML="<h2 style='text-align:center'>سورة "+s.name+"</h2>"+s.ayahs.map(a=>a.text+" ۞ <small style='color:var(--gold)'>("+a.numberInSurah+")</small>").join(" ");$("mushafStatus").textContent="سورة "+s.name+" • "+s.numberOfAyahs+" آية";mushafSelect.value=number;}catch(e){$("mushafStatus").textContent="تعذر تحميل السورة. تحقق من الإنترنت وحاول مرة أخرى.";}}
+mushafSelect.addEventListener("change",()=>loadMushafSurah(Number(mushafSelect.value)));
+$("prevSurah").addEventListener("click",()=>loadMushafSurah(Math.max(1,Number(mushafSelect.value)-1)));
+$("nextSurah").addEventListener("click",()=>loadMushafSurah(Math.min(114,Number(mushafSelect.value)+1)));
+loadMushafSurah(1);
+
+/* التقويم الهجري: رجب وشعبان ورمضان */
+async function loadHijriCalendar(){try{const now=new Date();const fmt=d=>[String(d.getDate()).padStart(2,"0"),String(d.getMonth()+1).padStart(2,"0"),d.getFullYear()].join("-");const today=await apiGet("https://api.aladhan.com/v1/gToH?date="+fmt(now));const h=today.data.hijri;$("hijriToday").textContent=h.day+" "+h.month.ar+" "+h.year+" هـ";$("hijriGregorian").textContent=now.toLocaleDateString("ar-EG",{weekday:"long",day:"numeric",month:"long",year:"numeric"});const year=Number(h.year);const months=[{n:7,name:"رجب"},{n:8,name:"شعبان"},{n:9,name:"رمضان"}];let out="";for(const m of months){const r=await apiGet("https://api.aladhan.com/v1/calendarByCity/"+year+"/"+m.n+"?city=Menouf&country=Egypt&method=5");const rows=(r.data||[]).map(x=>x.date).filter(x=>x&&x.hijri&&x.gregorian);const first=rows[0],last=rows[rows.length-1];if(first&&last){out+=`<div class="prayer-row"><span><strong>${m.name} ${year} هـ</strong></span><span>${first.gregorian.date} – ${last.gregorian.date}</span></div>`;}}$("hijriMonths").innerHTML=out||"لم تتوفر بيانات الأشهر حالياً.";}catch(e){$("hijriMonths").textContent="تعذر تحميل التقويم الهجري. تحقق من الإنترنت.";}}
+loadHijriCalendar();
 let allReciters=[];
 let currentRecitations=[];
 let selectedRecitation=null;
