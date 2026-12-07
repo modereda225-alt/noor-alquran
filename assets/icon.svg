@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#1c573d"/><stop offset="1" stop-color="#071b13"/></linearGradient><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset="1" stop-color="#b98a35"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><circle cx="256" cy="230" r="184" fill="none" stroke="url(#gold)" stroke-width="9"/><path d="M256 92c-70 52-105 115-105 188 0 70 43 116 105 140 62-24 105-70 105-140 0-73-35-136-105-188Z" fill="none" stroke="url(#gold)" stroke-width="7"/><path d="M142 305c38-25 77-34 114-22 37-12 76-3 114 22v93c-38-25-77-34-114-22-37-12-76-3-114 22Z" fill="#f5e7c0" stroke="#bd9448" stroke-width="9" stroke-linejoin="round"/><path d="M256 283v105" stroke="#b98a35" stroke-width="7"/><path d="M174 323c25-10 50-11 72-3m92 3c-25-10-50-11-72-3" fill="none" stroke="#80612e" stroke-width="5" stroke-linecap="round"/><path d="M256 63c-31 24-44 51-44 82 0 35 19 61 44 77 25-16 44-42 44-77 0-31-13-58-44-82Z" fill="url(#gold)"/><path d="M276 79c-23 20-31 42-29 65 3 24 16 42 34 54-10-22-11-42-5-62 5-19 5-38 0-57Z" fill="#145033"/><text x="256" y="454" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" font-weight="bold" fill="#f3d68c">نور القرآن</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#205b40"/><stop offset=".55" stop-color="#0b2a1e"/><stop offset="1" stop-color="#04150f"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b5"/><stop offset=".5" stop-color="#dfbd70"/><stop offset="1" stop-color="#9b6d2e"/></linearGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<circle cx="256" cy="235" r="184" fill="none" stroke="#e3c77f" stroke-opacity=".16" stroke-width="2"/>
+<path d="M256 55c-87 0-157 70-157 157 0 69 45 128 108 148-35-32-56-78-56-128 0-94 76-170 170-170 12 0 23 1 34 4-28-8-62-11-99-11Z" fill="url(#gold)" opacity=".95"/>
+<path d="M292 75c-58 25-91 78-91 139 0 55 31 103 77 127-20-30-31-65-31-102 0-67 37-126 92-157-15-4-31-7-47-7Z" fill="#0b2a1e"/>
+<path d="M256 168c-52 0-94 42-94 94 0 16 4 31 11 44-1-7-2-13-2-20 0-58 47-105 105-105 30 0 57 13 76 33-16-28-47-46-96-46Z" fill="url(#gold)" opacity=".8"/>
+<ellipse cx="256" cy="390" rx="142" ry="18" fill="#000" opacity=".28" filter="url(#shadow)"/>
+<path d="M112 278c52-29 99-34 144-11 45-23 92-18 144 11v111c-51-29-99-34-144-11-45-23-92-18-144 11Z" fill="url(#gold)" stroke="#f8e6ad" stroke-width="7" stroke-linejoin="round"/>
+<path d="M256 267v111" stroke="#8b612c" stroke-width="7"/>
+<path d="M139 301c34-14 67-15 100-3m134 3c-34-14-67-15-100-3" fill="none" stroke="#8b612c" stroke-width="6" stroke-linecap="round"/>
+<path d="M145 353c36-14 72-14 111 2m111-2c-36-14-72-14-111 2" fill="none" stroke="#fff2c8" stroke-opacity=".8" stroke-width="4" stroke-linecap="round"/>
+<path d="M256 111l10 24 25 1-19 16 7 24-23-13-23 13 7-24-19-16 25-1Z" fill="url(#gold)"/>
+<circle cx="116" cy="185" r="5" fill="#f4df9d"/><circle cx="396" cy="185" r="5" fill="#f4df9d"/><circle cx="155" cy="118" r="3" fill="#f4df9d"/><circle cx="357" cy="118" r="3" fill="#f4df9d"/>
+</svg>
