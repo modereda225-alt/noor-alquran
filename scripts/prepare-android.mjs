@@ -1,4 +1,4 @@
-import { cp, readFile, writeFile, mkdir } from "node:fs/promises";
+import { cp, readFile, writeFile, mkdir, rm } from "node:fs/promises";
 
 const pkg = "android/app/src/main/java/com/noor/alquran";
 await mkdir(pkg, { recursive: true });
@@ -61,3 +61,13 @@ for (const [folder,size] of iconTargets) {
   await writeFile(dir + "/ic_launcher_round.png", png);
 }
 console.log("Native Android Quran launcher icons and adhan service installed.");
+
+/* Remove default adaptive launcher XMLs so Android uses the generated branded PNGs. */
+for (const folder of ["mipmap-anydpi-v26"]) {
+  const dir = "android/app/src/main/res/" + folder;
+  for (const name of ["ic_launcher.xml", "ic_launcher_round.xml"]) {
+    try { await rm(dir + "/" + name); } catch (error) {
+      if (error.code !== "ENOENT") throw error;
+    }
+  }
+}
