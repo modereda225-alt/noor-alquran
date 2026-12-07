@@ -6,7 +6,7 @@ import {
   BannerAdSize
 } from "@capacitor-community/admob";
 
-const TEST_BANNER_ID = "ca-app-pub-3940256099942544/6300978111";
+const BANNER_ID = "ca-app-pub-9613864768280934/4250817647";
 let sdkReady = false;
 let sdkPromise = null;
 let bannerPromise = null;
@@ -69,8 +69,8 @@ async function initializeAds() {
         if (size && size.height > 0) setBannerHeight(size.height);
       });
       await AdMob.addListener("bannerAdLoaded", () => {
-        report("تم تحميل إعلان الاختبار بنجاح.");
-        console.info("AdMob test banner loaded");
+        report("تم تحميل الإعلان بنجاح.");
+        console.info("AdMob production banner loaded");
       });
       await AdMob.addListener("bannerAdFailedToLoad", error => {
         report("جوجل لم يحمّل الإعلان: " + (error?.message || JSON.stringify(error)), true);
@@ -114,13 +114,13 @@ async function updateBannerVisibility() {
       if (!ready) return;
       if (document.querySelector(".tab.active")?.dataset.tab !== "azkar" || isAudioPlaying()) return;
 
-      report("جاري طلب إعلان تجريبي من Google...");
+      report("جاري طلب إعلان من Google...");
       await AdMob.showBanner({
-        adId: TEST_BANNER_ID,
+        adId: BANNER_ID,
         adSize: BannerAdSize.ADAPTIVE_BANNER,
         position: BannerAdPosition.BOTTOM_CENTER,
         margin: 0,
-        isTesting: true
+        isTesting: false
       });
       bannerVisible = true;
       report("تم إرسال طلب الإعلان. في انتظار رد Google...");
