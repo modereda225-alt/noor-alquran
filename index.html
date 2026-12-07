@@ -554,4 +554,322 @@ const DUAS=[
     cat:"general",
     tag:"أدعية عامة",
     title:"دعاء صلاح القلب والعمل",
-    text:"ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار، اللهم أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنياي
+    text:"ربنا آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار، اللهم أصلح لي ديني الذي هو عصمة أمري، وأصلح لي دنياي التي فيها معاشي."
+  },
+  {
+    cat:"mercy",
+    tag:"الرحمة والمغفرة",
+    title:"دعاء الرحمة والمغفرة",
+    text:"اللهم اغفر لنا وارحمنا وعافنا واعفُ عنا، واغفر لوالدينا وللمؤمنين والمؤمنات الأحياء منهم والأموات، واجعل قبورهم روضة من رياض الجنة."
+  },
+  {
+    cat:"mercy",
+    tag:"الرحمة والمغفرة",
+    title:"دعاء الاستغفار والتوبة",
+    text:"أستغفر الله العظيم الذي لا إله إلا هو الحي القيوم وأتوب إليه، اللهم إني ظلمت نفسي ظلماً كثيراً ولا يغفر الذنوب إلا أنت فاغفر لي مغفرة من عندك وارحمني."
+  },
+  {
+    cat:"relief",
+    tag:"الرزق والفرج",
+    title:"دعاء تفريج الكرب",
+    text:"لا إله إلا أنت سبحانك إني كنت من الظالمين، اللهم فرّج همّنا، ونفّس كربنا، واقضِ عنا الدين، ويسّر أمورنا واشرح صدورنا."
+  },
+  {
+    cat:"relief",
+    tag:"الرزق والفرج",
+    title:"دعاء الرزق والبركة",
+    text:"اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمن سواك، اللهم ارزقنا رزقاً واسعاً طيباً مباركاً فيه."
+  }
+];
+
+function renderDuas(cat="all"){
+  const list=cat==="all"?DUAS:DUAS.filter(d=>d.cat===cat);
+  $("duasList").innerHTML=list.map(d=>`
+    <div class="card">
+      <div class="dua-meta">
+        <h3>${d.title}</h3>
+        <span class="dua-tag">${d.tag}</span>
+      </div>
+      <p>${d.text}</p>
+      <div class="btnrow">
+        <button class="btn secondary small copy-dua-btn" data-text="${d.text.replace(/"/g,"&quot;")}">نسخ الدعاء</button>
+      </div>
+    </div>
+  `).join("");
+
+  $("duaStatus").textContent=`عدد الأدعية المعروضة: ${list.length}`;
+
+  document.querySelectorAll(".copy-dua-btn").forEach(btn=>{
+    btn.addEventListener("click",async()=>{
+      const txt=btn.dataset.text||"";
+      try{
+        await navigator.clipboard.writeText(txt);
+        $("duaStatus").textContent="تم نسخ الدعاء إلى الحافظة.";
+      }catch(e){
+        $("duaStatus").textContent="تعذر النسخ التلقائي، يمكنك تحديد النص ونسخه مباشرة.";
+      }
+    });
+  });
+}
+
+document.querySelectorAll("#duaFilters button").forEach(btn=>{
+  btn.addEventListener("click",()=>{
+    document.querySelectorAll("#duaFilters button").forEach(b=>b.classList.add("secondary"));
+    btn.classList.remove("secondary");
+    renderDuas(btn.dataset.cat);
+  });
+});
+
+renderDuas("all");
+
+/* السبحة */
+let count=Number(localStorage.getItem("noor_tasbih")||"0");
+$("count").textContent=count;
+
+$("incBtn").addEventListener("click",()=>{
+  count++;
+  localStorage.setItem("noor_tasbih",String(count));
+  $("count").textContent=count;
+});
+
+$("resetBtn").addEventListener("click",()=>{
+  count=0;
+  localStorage.setItem("noor_tasbih","0");
+  $("count").textContent=count;
+});
+
+/* الساعة والتاريخ */
+function tick(){
+  const n=new Date();
+  $("time").textContent=n.toLocaleTimeString("ar-EG");
+  $("date").textContent=n.toLocaleDateString("ar-EG",{
+    weekday:"long",day:"numeric",month:"long",year:"numeric"
+  });
+}
+
+tick();
+setInterval(tick,1000);
+
+/* مواقيت الصلاة */
+const PRAYER_NAMES={
+  Fajr:"الفجر",
+  Dhuhr:"الظهر",
+  Asr:"العصر",
+  Maghrib:"المغرب",
+  Isha:"العشاء"
+};
+
+let currentCity=localStorage.getItem("noor_city")||"Menouf";
+let prayerData=null;
+let adhanEnabled=localStorage.getItem("noor_adhan_enabled")==="true";
+let prayerTimer=null;
+let lastLoadedDate=new Date().toDateString();
+
+$("city").textContent=currentCity;
+const adhanAudio=$("adhanAudio");
+
+function prayerDate(v,day=0){
+  const p=String(v||"").split(" ")[0].split(":").map(Number);
+  if(p.length<2||p.some(Number.isNaN))return new Date(NaN);
+  const d=new Date();
+  d.setDate(d.getDate()+day);
+  d.setHours(p[0],p[1],0,0);
+  return d;
+}
+
+function nextPrayer(){
+  if(!prayerData)return null;
+  const now=new Date();
+
+  for(const [key,name] of Object.entries(PRAYER_NAMES)){
+    const d=prayerDate(prayerData[key]);
+    if(d>now)return {key,name,date:d};
+  }
+
+  const [key,name]=Object.entries(PRAYER_NAMES)[0];
+  return {key,name,date:prayerDate(prayerData[key],1)};
+}
+
+function updateAdhanButton(){
+  $("toggleAdhanBtn").textContent=
+    adhanEnabled?"إيقاف الأذان التلقائي":"تفعيل الأذان التلقائي";
+
+  $("adhanStatus").textContent=
+    adhanEnabled
+    ?"الأذان التلقائي مفعّل أثناء فتح التطبيق."
+    :"الأذان التلقائي متوقف.";
+}
+
+function updateNextPrayer(){
+  const p=nextPrayer();
+
+  if(!p){
+    $("nextPrayer").textContent="جارٍ تحميل المواقيت";
+    $("remainingTime").textContent="--:--:--";
+    return;
+  }
+
+  $("nextPrayer").textContent="الصلاة القادمة: "+p.name;
+  let s=Math.max(0,Math.floor((p.date-Date.now())/1000));
+
+  $("remainingTime").textContent=[
+    Math.floor(s/3600),
+    Math.floor(s%3600/60),
+    s%60
+  ].map(x=>String(x).padStart(2,"0")).join(":");
+}
+
+async function playAdhan(key){
+  const file=key==="Fajr"
+    ?"./azan_fajr.mp3"
+    :"./azan_nasr_eldin_tobar_trimmed.mp3";
+
+  try{
+    adhanAudio.pause();
+    adhanAudio.src=file;
+    adhanAudio.load();
+    adhanAudio.currentTime=0;
+    await adhanAudio.play();
+
+    $("adhanStatus").textContent="يعمل الآن أذان "+PRAYER_NAMES[key];
+    return true;
+  }catch(e){
+    $("adhanStatus").textContent="تعذر تشغيل الأذان. تحقق من الإنترنت واسم الملف.";
+    return false;
+  }
+}
+
+function scheduleNextPrayer(){
+  clearTimeout(prayerTimer);
+
+  if(!prayerData||!adhanEnabled)return;
+
+  const p=nextPrayer();
+  if(!p)return;
+
+  const delay=p.date-Date.now();
+  if(delay<0)return;
+
+  prayerTimer=setTimeout(async()=>{
+    await playAdhan(p.key);
+    loadPrayerByCity(currentCity);
+  },delay);
+}
+
+function renderPrayerTimes(t){
+  prayerData=t;
+
+  $("prayers").innerHTML=
+    Object.entries(PRAYER_NAMES).map(([k,n])=>
+      `<div class="prayer-row"><span>${n}</span><strong>${String(t[k]||"--").split(" ")[0]}</strong></div>`
+    ).join("")+
+    `<div class="prayer-row"><span>الشروق</span><strong>${String(t.Sunrise||"--").split(" ")[0]}</strong></div>`;
+
+  updateAdhanButton();
+  updateNextPrayer();
+  scheduleNextPrayer();
+}
+
+async function loadPrayerByCity(city){
+  try{
+    $("prayers").textContent="جارٍ تحميل مواقيت الصلاة...";
+
+    const r=await fetch(
+      `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=Egypt&method=5`
+    );
+
+    if(!r.ok)throw Error("network");
+
+    const d=await r.json();
+    if(d.code!==200)throw Error("api");
+
+    renderPrayerTimes(d.data.timings);
+    lastLoadedDate=new Date().toDateString();
+  }catch(e){
+    $("prayers").textContent="تعذر جلب المواقيت. تحقق من الإنترنت أو غيّر المدينة.";
+  }
+}
+
+$("toggleAdhanBtn").addEventListener("click",()=>{
+  adhanEnabled=!adhanEnabled;
+  localStorage.setItem("noor_adhan_enabled",String(adhanEnabled));
+  updateAdhanButton();
+  scheduleNextPrayer();
+});
+
+$("testAdhanBtn").addEventListener("click",()=>{
+  playAdhan("Dhuhr");
+});
+
+$("cityBtn").addEventListener("click",()=>{
+  const c=prompt("اكتب اسم المدينة بالإنجليزية أو العربية:");
+
+  if(c&&c.trim()){
+    currentCity=c.trim();
+    localStorage.setItem("noor_city",currentCity);
+    $("city").textContent=currentCity;
+    loadPrayerByCity(currentCity);
+  }
+});
+
+$("locateBtn").addEventListener("click",()=>{
+  if(!navigator.geolocation){
+    $("prayers").textContent="تحديد الموقع غير مدعوم.";
+    return;
+  }
+
+  $("prayers").textContent="جارٍ تحديد الموقع...";
+
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    try{
+      const u=`https://api.aladhan.com/v1/timings?latitude=${pos.coords.latitude}&longitude=${pos.coords.longitude}&method=5`;
+      const r=await fetch(u);
+      const d=await r.json();
+
+      if(d.code!==200)throw Error();
+
+      renderPrayerTimes(d.data.timings);
+      $("city").textContent="موقعي الحالي";
+    }catch(e){
+      $("prayers").textContent="تعذر تحديد المواقيت.";
+    }
+  },()=>{
+    $("prayers").textContent="لم يتم السماح بتحديد الموقع.";
+  });
+});
+
+/* دخول التطبيق */
+$("enterBtn").addEventListener("click",async()=>{
+  const splash=$("splash");
+  $("enterBtn").disabled=true;
+  splash.classList.add("hide");
+  setTimeout(()=>splash.remove(),500);
+
+  try{
+    const intro=$("introAudio");
+    intro.currentTime=0;
+    await intro.play();
+  }catch(e){
+    $("introStatus").textContent="مرحباً بك في نور القرآن";
+  }
+
+  loadPrayerByCity(currentCity);
+});
+
+/* تشغيل الإعدادات الأولية */
+renderSurahs();
+updateAdhanButton();
+updateNextPrayer();
+loadPrayerByCity(currentCity);
+
+setInterval(()=>{
+  updateNextPrayer();
+
+  if(lastLoadedDate!==new Date().toDateString()){
+    loadPrayerByCity(currentCity);
+  }
+},1000);
+
+</script>
+</body>
+</html>
