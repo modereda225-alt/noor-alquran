@@ -1,5 +1,10 @@
 plugins { id 'com.android.application' }
 
+def releaseKeystorePath = System.getenv('ANDROID_KEYSTORE_PATH')
+def releaseStorePassword = System.getenv('ANDROID_KEYSTORE_PASSWORD')
+def releaseKeyAlias = System.getenv('ANDROID_KEY_ALIAS')
+def releaseKeyPassword = System.getenv('ANDROID_KEY_PASSWORD')
+
 android {
     namespace 'com.nooralquran.app'
     compileSdk 35
@@ -12,6 +17,18 @@ android {
         versionName '1.1.0'
     }
 
+    signingConfigs {
+        release {
+            if (releaseKeystorePath && releaseStorePassword && releaseKeyAlias && releaseKeyPassword) {
+                storeFile file(releaseKeystorePath)
+                storePassword releaseStorePassword
+                keyAlias releaseKeyAlias
+                keyPassword releaseKeyPassword
+                storeType 'PKCS12'
+            }
+        }
+    }
+
     buildTypes {
         debug {
             // Google demo banner ID: debug builds never use the live publisher unit.
@@ -19,6 +36,7 @@ android {
         }
         release {
             minifyEnabled false
+            signingConfig signingConfigs.release
             // Live unit is used only in a release build.
             buildConfigField 'String', 'BANNER_AD_UNIT_ID', '"ca-app-pub-9613864768280934/1484590485"'
         }
