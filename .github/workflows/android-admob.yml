@@ -55,9 +55,12 @@ jobs:
           test -n "$ANDROID_KEY_PASSWORD"
           gradle --no-daemon :app:assembleRelease
 
-      - name: Verify release APK signature
+      - name: Verify release APK signature and expected certificate
         run: |
           $ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose app/build/outputs/apk/release/app-release.apk
+          CERTS="$($ANDROID_HOME/build-tools/35.0.0/apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk)"
+          echo "$CERTS"
+          echo "$CERTS" | grep -qi '4e079568be17764a55cb75341a38ae659ba77871'
 
       - name: Upload APKs
         uses: actions/upload-artifact@v4
